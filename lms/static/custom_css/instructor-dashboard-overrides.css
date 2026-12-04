@@ -298,6 +298,15 @@ hr {
     font-family: "Noto Serif Tibetan", "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
 }
 
+/* Instructor dashboard form inputs & placeholders use Noto Serif Tibetan */
+.view-instructordash input,
+.view-instructordash select,
+.view-instructordash textarea,
+.view-instructordash input::placeholder,
+.view-instructordash textarea::placeholder {
+    font-family: "Noto Serif Tibetan", "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+}
+
 /* Instructor dashboard tab titles use Noto Serif Tibetan for Tibetan text */
 .instructor-dashboard-wrapper-2 .instructor-nav .nav-item button.btn-link,
 .instructor-dashboard-wrapper-2 ul.instructor-nav li.nav-item button,

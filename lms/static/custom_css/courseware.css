@@ -794,3 +794,13 @@ body.view-in-course {
 .view-in-course .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .btn-link {
   color: #0C4E68;
 }
+
+/* Keep prebuilt XBlock UI controls in Noto Serif Tibetan. */
+a.instructor-info-action,
+.wrap-instructor-info .instructor-info-action,
+.staff-debug,
+.staff-debug *,
+.xblock-student_view .submission-history,
+.xblock-student_view .submission-history * {
+  font-family: "Noto Serif Tibetan", "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+}

@@ -1,0 +1,16 @@
+/* Load Jomolhari from Google Fonts (CORS-enabled .woff2) so cross-origin
+ * srcdoc iframes on the MFE origin can load it without LMS font CORS issues. */
+@font-face {
+  font-family: 'Jomolhari';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/jomolhari/v21/EvONzA1M1Iw_CBd2hsQyBVgYCK1YNzvX.woff2') format('woff2');
+  unicode-range: U+0F00-0FFF, U+200C-200D, U+25CC, U+3008-300B;
+}
+
+/* Course Updates / Welcome Message srcdoc iframe (body.inline-link) */
+body.inline-link,
+body.inline-link * {
+  font-family: "Jomolhari", "DM Sans", "Noto Serif Tibetan", sans-serif !important;
+}

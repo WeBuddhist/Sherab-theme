@@ -80,11 +80,10 @@ from openedx.core.release import RELEASE_LINE
       <%static:css group='${self.attr.main_css}'/>
     % endif
 
-    ## Sherab-theme design system: Studio's own copy of the fonts, and the shared
-    ## tokens (--wba-*) from the LMS, one file for both. Bump ?v= when it changes
-    ## (also in container_chromeless.html). See README, "Design system".
-    <link href="${static.url('custom_css/wba-fonts.css')}" rel="stylesheet">
-    <link href="${settings.LMS_ROOT_URL}/static/Sherab-theme/custom_css/wba-design-system.css?v=2" rel="stylesheet">
+    ## Sherab-theme design system: fonts + shared tokens (--wba-*), built from
+    ## shared/ into Studio's own static/css (see README, "Design system").
+    <link href="${static.url('css/wba-fonts.css')}" rel="stylesheet">
+    <link href="${static.url('css/wba-design-system.css')}" rel="stylesheet">
 
     <%include file="widgets/segment-io.html" />
 

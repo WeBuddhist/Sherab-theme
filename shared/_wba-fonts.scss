@@ -1,12 +1,13 @@
 /*
  * WeBuddhist Academy fonts for the Django pages.
  *
- * KEEP IN SYNC: lms/static/custom_css/wba-fonts.css and
- * cms/static/custom_css/wba-fonts.css must stay identical. Each side serves
- * its own copy of the font files (lms/static/fonts, cms/static/fonts) because
- * browsers block fonts loaded from another domain, and LMS/Studio static files
- * are served without the header that would allow it. README.md,
- * "Design system", describes how to get down to one file.
+ * One source for both sides, built like shared/_wba-design-system.scss into
+ * lms/static/css/wba-fonts.css and cms/static/css/wba-fonts.css.
+ * The url("../fonts/...") paths resolve from static/css/ to each side's own
+ * static/fonts/. Both sides keep a copy of the font files (lms/static/fonts,
+ * cms/static/fonts) because browsers block fonts loaded from another domain,
+ * and LMS/Studio static files are served without the header that would allow
+ * it. README.md, "Design system", describes how to get down to one copy.
  *
  * Not here on purpose:
  *   - Cormorant Garamond and the size-adjusted Tibetan fonts of the

@@ -199,9 +199,9 @@ from common.djangoapps.pipeline_mako import render_require_js_path_overrides
   % endfor
   % endif
   ## Sherab-theme design system: fonts + shared tokens (--wba-*), before every
-  ## custom_css file that uses them. Studio links the same tokens file; see README.
-  <link href="${static.url('custom_css/wba-fonts.css')}" rel="stylesheet">
-  <link href="${static.url('custom_css/wba-design-system.css')}" rel="stylesheet">
+  ## custom_css file that uses them. Built from shared/ (see README, "Design system").
+  <link href="${static.url('css/wba-fonts.css')}" rel="stylesheet">
+  <link href="${static.url('css/wba-design-system.css')}" rel="stylesheet">
   <link href="${static.url('custom_css/style.css')}" rel="stylesheet">
   ## Course content in the learning MFE's unit iframe (courseware-chromeless.html).
   % if disable_header:

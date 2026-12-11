@@ -1,13 +1,15 @@
 /*
  * WeBuddhist Academy design system: shared tokens for the Django pages.
  *
- * One file for both sides:
- *   - LMS links it from lms/templates/main.html and
- *     lms/templates/certificates/_accomplishment-rendering.html.
- *   - Studio links this same file by its LMS URL
- *     (${settings.LMS_ROOT_URL}/static/Sherab-theme/custom_css/wba-design-system.css?v=N)
- *     from cms/templates/base.html and cms/templates/container_chromeless.html.
- *     Bump ?v=N in both Studio templates whenever this file changes.
+ * One source for both sides. Plain CSS: edit it like any CSS file. The theme's
+ * Sass build copies it, through lms/static/sass/wba-design-system.scss and
+ * cms/static/sass/wba-design-system.scss, into lms/static/css/ and
+ * cms/static/css/ (generated, not committed), linked as css/wba-design-system.css
+ * from lms main.html, footer.html, certificates/_accomplishment-rendering.html
+ * and cms base.html, container_chromeless.html.
+ *
+ * Dev: the Sass watcher doesn't watch shared/. After editing, re-save one of
+ * the entry files above, or run: tutor dev restart watchthemes
  *
  * Values come from what the theme uses. Names and values follow
  * brand-openedx paragon/_variables.scss (what every MFE is built on) wherever
@@ -17,7 +19,7 @@
  * Use in any theme CSS file:   color: var(--wba-color-saffron);
  * Colour with opacity:         background: rgba(var(--wba-color-parchment-rgb), 0.85);
  *
- * Fonts are not here: see custom_css/wba-fonts.css (one copy per side).
+ * Fonts are not here: see shared/_wba-fonts.scss.
  * Rules and checks: README.md, "Design system".
  */
 

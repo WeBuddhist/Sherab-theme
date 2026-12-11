@@ -20,7 +20,7 @@
  * Open response assessments (ORA) are a separate plugin and are not styled here.
  *
  * Colours, fonts, sizes, spacing and radius come from the shared tokens
- * (var(--wba-...)) in lms/static/custom_css/wba-design-system.css, which
+ * (var(--wba-...)) in shared/_wba-design-system.scss, which
  * follow brand-openedx paragon/_variables.scss. Change a colour there, not here.
  *
  * Selectors start at .view-container .xblock-render and follow the built-in
@@ -32,9 +32,9 @@
 /* 1. Fonts and base text                                                */
 /* ===================================================================== */
 
-/* DM Sans, Noto Serif Tibetan and Jomolhari are declared in Studio's
-   wba-fonts.css (cms/static/fonts), which container_chromeless.html loads
-   before this file. */
+/* DM Sans, Noto Serif Tibetan and Jomolhari are declared in css/wba-fonts.css
+   (built from shared/_wba-fonts.scss, fonts from cms/static/fonts), which
+   container_chromeless.html loads before this file. */
 
 /* The page body stays as Studio draws it; only component content changes. */
 .view-container .xblock-render {

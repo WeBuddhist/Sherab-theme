@@ -163,16 +163,28 @@ counterpart of brand-openedx's paragon/_variables.scss, which every MFE is
 built on: names and values follow that file wherever the theme value plays the
 same role.
 
-Files:
+Files (edit only these two; they are plain CSS with a .scss extension):
 
-* lms/static/custom_css/wba-design-system.css: the tokens, as CSS variables
-  (--wba-*). One file for both sides.
+* shared/_wba-design-system.scss: the tokens, as CSS variables (--wba-*).
 
-* lms/static/custom_css/wba-fonts.css and cms/static/custom_css/wba-fonts.css:
-  @font-face for DM Sans, Noto Serif Tibetan, Jomolhari. Keep the two
-  identical.
+* shared/_wba-fonts.scss: @font-face for DM Sans, Noto Serif Tibetan, Jomolhari.
 
-Where they are linked:
+How they reach the pages:
+Each server only serves its own theme folder (LMS: lms/static, Studio:
+cms/static; see edx-platform openedx/core/djangoapps/theming/helpers_dirs.py),
+so shared/ itself is never served. The theme's Sass build copies the shared
+files into both sides through four one-line entry files:
+lms/static/sass/wba-design-system.scss, lms/static/sass/wba-fonts.scss,
+cms/static/sass/wba-design-system.scss, cms/static/sass/wba-fonts.scss.
+The results, lms/static/css/wba-*.css and cms/static/css/wba-*.css, are
+generated and not committed (see .gitignore). The build runs in
+"tutor images build openedx" (Dockerfile: npm run compile-sass) and, in dev,
+in the watchthemes service.
+
+Dev: the watcher doesn't watch shared/. After editing a shared file, re-save
+one of the entry files, or run: tutor dev restart watchthemes
+
+Where they are linked (always as css/wba-*.css through static.url):
 
 * lms/templates/main.html: fonts + tokens, before the other custom_css files.
   Covers almost every LMS page, including the Learning MFE unit iframe.
@@ -184,10 +196,7 @@ Where they are linked:
   (certificate.css declares its own size-adjusted fonts).
 
 * cms/templates/base.html and cms/templates/container_chromeless.html:
-  Studio's own wba-fonts.css, and the tokens file from the LMS URL
-  (${settings.LMS_ROOT_URL}/static/Sherab-theme/custom_css/wba-design-system.css?v=N).
-  Bump ?v=N in both templates whenever the tokens file changes, or browsers
-  keep the old copy.
+  fonts + tokens, from Studio's own static/css.
 
 Using a token in any theme CSS file:
 
@@ -208,23 +217,26 @@ Rules for adding or changing a token:
 
 * One-off layout numbers (1px borders, widths) stay as plain values.
 
-Why two font files, and how to get to one:
+Why the font files exist twice (lms/static/fonts, cms/static/fonts):
 Browsers only load a font from another domain if the server sends an
 Access-Control-Allow-Origin header. LMS and Studio are different domains, and
 Tutor serves static files (uWSGI static-map, tutor/templates/.../uwsgi.ini)
-without that header, so each side serves its own font files (lms/static/fonts,
-cms/static/fonts). CSS files have no such limit, which is why Studio can link
-the LMS tokens file. To use one font file, a Tutor plugin can add the header
-for /static/* on the LMS through the "caddyfile-lms" patch, allowing the Studio
-domain; then Studio links the LMS wba-fonts.css and cms/static/fonts plus
-cms/static/custom_css/wba-fonts.css can go. This works where Caddy serves the
-site; behind another proxy, add the header there.
+without that header, so each side serves its own copy of the font files.
+To keep only the LMS copy, a Tutor plugin can add the header for font files
+under /static/ on the LMS through the "caddyfile-lms" patch; Studio would then
+load the fonts from the LMS and cms/static/fonts could go. This works where
+Caddy serves the site; behind another proxy, add the header there.
 
 Checking after a change (DevTools, with Network > Disable cache on):
 
-* The files open: <LMS>/static/Sherab-theme/custom_css/wba-design-system.css,
-  <LMS>/static/Sherab-theme/custom_css/wba-fonts.css,
-  <Studio>/static/studio/Sherab-theme/custom_css/wba-fonts.css.
+* The build ran: tutor dev logs -f watchthemes shows the compile without
+  errors, and lms/static/css/ and cms/static/css/ hold wba-design-system.css
+  and wba-fonts.css with the full content.
+
+* The files open: <LMS>/static/Sherab-theme/css/wba-design-system.css,
+  <LMS>/static/Sherab-theme/css/wba-fonts.css,
+  <Studio>/static/studio/Sherab-theme/css/wba-design-system.css,
+  <Studio>/static/studio/Sherab-theme/css/wba-fonts.css.
 
 * The tokens are on the page: in the Console,
   getComputedStyle(document.documentElement).getPropertyValue('--wba-color-saffron')

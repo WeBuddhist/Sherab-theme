@@ -14,7 +14,7 @@
  * Open response assessments (ORA) are a separate plugin and are not styled here.
  *
  * Colours, fonts, sizes, spacing and radius come from the shared tokens
- * (var(--wba-...)) in lms/static/custom_css/wba-design-system.css, which
+ * (var(--wba-...)) in shared/_wba-design-system.scss, which
  * follow brand-openedx paragon/_variables.scss. Change a colour there, not here.
  *
  * Selectors start at .view-in-course and follow the built-in block CSS
@@ -25,8 +25,8 @@
 /* 1. Fonts and base text                                                */
 /* ===================================================================== */
 
-/* DM Sans, Noto Serif Tibetan and Jomolhari are declared in wba-fonts.css,
-   which main.html loads before this file. */
+/* DM Sans, Noto Serif Tibetan and Jomolhari are declared in css/wba-fonts.css
+   (built from shared/_wba-fonts.scss), which main.html loads before this file. */
 
 body.view-in-course {
   background: var(--wba-color-white);

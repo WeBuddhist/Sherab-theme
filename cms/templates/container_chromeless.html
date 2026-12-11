@@ -90,10 +90,9 @@ from openedx.core.release import RELEASE_LINE
         ## Sherab-theme: course content in the authoring MFE's unit iframe, styled
         ## like the learning MFE (lms/static/custom_css/courseware.css).
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-        ## Design system: Studio's fonts + the shared tokens from the LMS (bump ?v=
-        ## when the tokens file changes, also in base.html).
-        <link href="${static.url('custom_css/wba-fonts.css')}" rel="stylesheet">
-        <link href="${settings.LMS_ROOT_URL}/static/Sherab-theme/custom_css/wba-design-system.css?v=2" rel="stylesheet">
+        ## Design system: fonts + shared tokens, built from shared/ (see README).
+        <link href="${static.url('css/wba-fonts.css')}" rel="stylesheet">
+        <link href="${static.url('css/wba-design-system.css')}" rel="stylesheet">
         <link href="${static.url('custom_css/courseware.css')}" rel="stylesheet">
 
         <%include file="widgets/segment-io.html" />

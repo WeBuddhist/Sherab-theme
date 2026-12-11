@@ -13,11 +13,9 @@
  *
  * Open response assessments (ORA) are a separate plugin and are not styled here.
  *
- * Brand palette (brand-openedx paragon/_variables.scss):
- *   espresso #1C0A00 (text)       deep-brown #5A2D0C     deep-saffron #6B3300
- *   saffron  #E8873A (accent)     saffron hover #C9712A  teal #0C4E68 (links)
- *   parchment #FDF6EC  sand #F0E4CC  dusk #E0D0B0 (borders)  bark #C4A882
- *   clay #8B6A50 (muted)          pass #1B7A4B           danger #B3261E
+ * Colours, fonts, sizes, spacing and radius come from the shared tokens
+ * (var(--wba-...)) in lms/static/custom_css/wba-design-system.css, which
+ * follow brand-openedx paragon/_variables.scss. Change a colour there, not here.
  *
  * Selectors start at .view-in-course and follow the built-in block CSS
  * (.xmodule_display.xmodule_ProblemBlock div.problem ...) so they outrank it.
@@ -27,26 +25,13 @@
 /* 1. Fonts and base text                                                */
 /* ===================================================================== */
 
-/* DM Sans and Cormorant Garamond are declared in footer.css, which this page
-   doesn't load. Jomolhari / Noto Serif Tibetan come from style.css. */
-@font-face {
-  font-family: "DM Sans";
-  src: url("../fonts/DM_Sans/DMSans-Variable.woff2") format("woff2-variations");
-  font-weight: 100 1000;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Cormorant Garamond";
-  src: url("../fonts/Cormorant_Garamond/CormorantGaramond-Variable.woff2") format("woff2-variations");
-  font-weight: 300 700;
-  font-display: swap;
-}
+/* DM Sans, Noto Serif Tibetan and Jomolhari are declared in wba-fonts.css,
+   which main.html loads before this file. */
 
 body.view-in-course {
-  background: #FFFFFF;
-  color: #1C0A00;
-  font-family: "DM Sans", "Noto Serif Tibetan", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--wba-color-white);
+  color: var(--wba-color-espresso);
+  font-family: var(--wba-font-family-brand-ui);
 }
 
 /* Course-authored text: Tibetan in Jomolhari (style.css limits it to the
@@ -56,23 +41,23 @@ body.view-in-course {
 .view-in-course .xblock :is(h1, h2, h3, h4, h5, h6, p, li, label, legend, td, th, blockquote, dt, dd),
 .view-in-course .xblock div:not([class*="icon"]):not(.fa),
 .view-in-course .xblock span:not([class*="icon"]):not(.fa):not([class*="fa-"]) {
-  font-family: "Jomolhari", "DM Sans", "Noto Serif Tibetan", "Segoe UI", Roboto, sans-serif !important;
+  font-family: var(--wba-font-family-course-content) !important;
 }
 
 .view-in-course .xblock a {
-  color: #0C4E68;
-  text-decoration-color: rgba(12, 78, 104, 0.35);
+  color: var(--wba-color-dharma-teal);
+  text-decoration-color: rgba(var(--wba-color-dharma-teal-rgb), 0.35);
   text-underline-offset: 3px;
 }
 
 .view-in-course .xblock a:hover,
 .view-in-course .xblock a:focus {
-  color: #093C52;
+  color: var(--wba-secondary-active);
   text-decoration-color: currentColor;
 }
 
 .view-in-course .xblock :focus-visible {
-  outline: 3px solid #0C4E68;
+  outline: 3px solid var(--wba-color-dharma-teal);
   outline-offset: 2px;
 }
 
@@ -82,16 +67,16 @@ body.view-in-course {
 
 /* Problem title and points ("1 point possible (graded)"). */
 .view-in-course .xmodule_display.xmodule_ProblemBlock .problem-header {
-  margin: 0 0 4px;
-  color: #1C0A00;
+  margin: 0 0 var(--wba-spacing-1);
+  color: var(--wba-color-espresso);
   font-size: 21px;
-  font-weight: 600;
+  font-weight: var(--wba-font-weight-semibold);
   line-height: 1.6;
 }
 
 .view-in-course .xmodule_display.xmodule_ProblemBlock .problem-progress {
   margin-bottom: 18px;
-  color: #8B6A50;
+  color: var(--wba-color-clay);
   font-size: 13.5px;
 }
 
@@ -99,7 +84,7 @@ body.view-in-course {
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem p,
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .response-fieldset-legend,
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .problem-group-label {
-  color: #1C0A00;
+  color: var(--wba-color-espresso);
   font-size: 16.5px;
   line-height: 1.9;
 }
@@ -107,13 +92,13 @@ body.view-in-course {
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .response-fieldset-legend,
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .problem-group-label {
   display: block;
-  margin-bottom: 12px;
-  font-weight: 500;
+  margin-bottom: var(--wba-spacing-3);
+  font-weight: var(--wba-font-weight-medium);
 }
 
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .question-description {
-  margin: -4px 0 12px;
-  color: #8B6A50;
+  margin: -4px 0 var(--wba-spacing-3);
+  color: var(--wba-color-clay);
   font-size: 13.5px;
   line-height: 1.6;
 }
@@ -141,13 +126,13 @@ body.view-in-course {
   height: 20px;
   margin: 0;
   padding: 0;
-  border: 1.8px solid #C4A882;
-  border-radius: 50%;
-  background: #FFFFFF;
+  border: 1.8px solid var(--wba-color-bark);
+  border-radius: var(--wba-border-radius-circle);
+  background: var(--wba-color-white);
   box-shadow: none;
   transform: translateY(-50%);
   cursor: pointer;
-  transition: border-color 150ms ease, background 150ms ease, box-shadow 150ms ease;
+  transition: border-color var(--wba-interaction-transition), background var(--wba-interaction-transition), box-shadow var(--wba-interaction-transition);
 }
 
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input[type="checkbox"] {
@@ -156,31 +141,31 @@ body.view-in-course {
 
 /* Chosen: radio is a saffron disc with a white ring; checkbox a white tick. */
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input[type="radio"]:checked {
-  border-color: #E8873A;
-  background: #E8873A;
-  box-shadow: inset 0 0 0 3.5px #FFFFFF;
+  border-color: var(--wba-color-saffron);
+  background: var(--wba-color-saffron);
+  box-shadow: inset 0 0 0 3.5px var(--wba-color-white);
 }
 
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input[type="checkbox"]:checked {
-  border-color: #E8873A;
-  background: #E8873A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='5 12.5 10 17.5 19 7.5'/%3E%3C/svg%3E") center / 14px no-repeat;
+  border-color: var(--wba-color-saffron);
+  background: var(--wba-color-saffron) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='5 12.5 10 17.5 19 7.5'/%3E%3C/svg%3E") center / 14px no-repeat;
 }
 
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input[type="radio"]:focus-visible,
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input[type="checkbox"]:focus-visible {
-  outline: 3px solid #0C4E68;
+  outline: 3px solid var(--wba-color-dharma-teal);
   outline-offset: 2px;
 }
 
 /* After submitting, the mark follows its row's result. */
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup .field:has(.choicegroup_correct) input:checked {
-  border-color: #1B7A4B;
-  background-color: #1B7A4B;
+  border-color: var(--wba-success-text);
+  background-color: var(--wba-success-text);
 }
 
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup .field:has(.choicegroup_incorrect) input:checked {
-  border-color: #B3261E;
-  background-color: #B3261E;
+  border-color: var(--wba-color-danger);
+  background-color: var(--wba-color-danger);
 }
 
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup label {
@@ -188,66 +173,66 @@ body.view-in-course {
   width: 100%;
   margin: 0;
   padding: 14px 18px 14px 50px;
-  border: 1.5px solid #E0D0B0;
-  border-radius: 12px;
-  background: #FFFFFF;
-  color: #1C0A00;
+  border: 1.5px solid var(--wba-color-dusk);
+  border-radius: var(--wba-border-radius-lg);
+  background: var(--wba-color-white);
+  color: var(--wba-color-espresso);
   font-size: 15.5px;
   line-height: 1.8;
   cursor: pointer;
-  transition: border-color 150ms ease, background 150ms ease, box-shadow 150ms ease;
+  transition: border-color var(--wba-interaction-transition), background var(--wba-interaction-transition), box-shadow var(--wba-interaction-transition);
 }
 
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input:hover + label,
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input + label:hover {
-  border: 1.5px solid #C4A882;
-  background: #FDF6EC;
+  border: 1.5px solid var(--wba-color-bark);
+  background: var(--wba-color-parchment);
 }
 
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input:focus + label {
-  border: 1.5px solid #C4A882;
+  border: 1.5px solid var(--wba-color-bark);
 }
 
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input:focus-visible + label {
-  outline: 3px solid #0C4E68;
+  outline: 3px solid var(--wba-color-dharma-teal);
   outline-offset: 2px;
 }
 
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input:checked + label {
-  border: 1.5px solid #E8873A;
-  background: #FFFFFF;
+  border: 1.5px solid var(--wba-color-saffron);
+  background: var(--wba-color-white);
 }
 
 /* After submitting: green for correct, red for incorrect, saffron for partly. */
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input + label.choicegroup_correct,
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input:hover + label.choicegroup_correct,
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input:focus + label.choicegroup_correct {
-  border: 1.5px solid #1B7A4B;
-  background: #F1F8F3;
-  box-shadow: inset 0 0 0 1px #1B7A4B;
+  border: 1.5px solid var(--wba-success-text);
+  background: var(--wba-success-bg);
+  box-shadow: inset 0 0 0 1px var(--wba-success-text);
 }
 
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input + label.choicegroup_incorrect,
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input:hover + label.choicegroup_incorrect,
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input:focus + label.choicegroup_incorrect {
-  border: 1.5px solid #B3261E;
-  background: #FDF2F1;
-  box-shadow: inset 0 0 0 1px #B3261E;
+  border: 1.5px solid var(--wba-color-danger);
+  background: var(--wba-error-bg);
+  box-shadow: inset 0 0 0 1px var(--wba-color-danger);
 }
 
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input + label.choicegroup_partially-correct,
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input:hover + label.choicegroup_partially-correct,
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input:focus + label.choicegroup_partially-correct {
-  border: 1.5px solid #C9712A;
-  background: #FDF6EC;
+  border: 1.5px solid var(--wba-accent-hover);
+  background: var(--wba-color-parchment);
 }
 
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input + label.choicegroup_correct .status-icon::after {
-  color: #1B7A4B;
+  color: var(--wba-success-text);
 }
 
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input + label.choicegroup_incorrect .status-icon::after {
-  color: #B3261E;
+  color: var(--wba-color-danger);
 }
 
 /* --- Dropdown and text input ------------------------------------------ */
@@ -257,15 +242,15 @@ body.view-in-course {
   box-sizing: border-box;
   min-height: 48px;
   max-width: 380px;
-  padding: 8px 14px;
-  border: 1.5px solid #E0D0B0;
+  padding: var(--wba-spacing-2) 14px;
+  border: 1.5px solid var(--wba-color-dusk);
   border-radius: 10px;
-  background-color: #FFFFFF;
-  color: #1C0A00;
-  font-family: "Jomolhari", "DM Sans", "Noto Serif Tibetan", sans-serif;
+  background-color: var(--wba-color-white);
+  color: var(--wba-color-espresso);
+  font-family: var(--wba-font-family-course-content);
   font-size: 15.5px;
   line-height: 1.6;
-  transition: border-color 150ms ease, box-shadow 150ms ease;
+  transition: border-color var(--wba-interaction-transition), box-shadow var(--wba-interaction-transition);
 }
 
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem select {
@@ -281,30 +266,30 @@ body.view-in-course {
 
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem select:hover,
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .capa_inputtype.textline input[type="text"]:hover {
-  border-color: #C4A882;
+  border-color: var(--wba-color-bark);
 }
 
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem select:focus,
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .capa_inputtype.textline input[type="text"]:focus {
-  border-color: #E8873A;
+  border-color: var(--wba-color-saffron);
   outline: none;
-  box-shadow: 0 0 0 3px rgba(232, 135, 58, 0.25);
+  box-shadow: 0 0 0 3px rgba(var(--wba-color-saffron-rgb), 0.25);
 }
 
 /* The text input's wrapper carries the result once submitted. */
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .capa_inputtype.textline .correct input[type="text"] {
-  border-color: #1B7A4B;
+  border-color: var(--wba-success-text);
 }
 
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .capa_inputtype.textline .incorrect input[type="text"] {
-  border-color: #B3261E;
+  border-color: var(--wba-color-danger);
 }
 
 /* "Answer: ..." shown after Show answer. */
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .answer {
-  color: #1B7A4B;
-  font-size: 14px;
-  font-weight: 600;
+  color: var(--wba-success-text);
+  font-size: var(--wba-font-size-caption);
+  font-weight: var(--wba-font-weight-semibold);
 }
 
 /* --- Buttons ---------------------------------------------------------- */
@@ -317,35 +302,35 @@ body.view-in-course {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 18px;
+  gap: var(--wba-spacing-3) 18px;
 }
 
 /* Submit: the saffron call to action. */
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .action .submit-attempt-container .submit {
   min-height: 44px;
   margin: 0;
-  padding: 12px 30px;
+  padding: var(--wba-spacing-3) 30px;
   border: 0;
   border-radius: 10px;
-  background: #E8873A;
+  background: var(--wba-color-saffron);
   box-shadow: none;
-  color: #1C0A00;
-  font-family: "DM Sans", sans-serif;
+  color: var(--wba-color-espresso);
+  font-family: var(--wba-font-family-brand-ui);
   font-size: 14.5px;
-  font-weight: 600;
+  font-weight: var(--wba-font-weight-semibold);
   text-shadow: none;
-  transition: background 150ms ease;
+  transition: background var(--wba-interaction-transition);
 }
 
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .action .submit-attempt-container .submit:hover:not([disabled]),
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .action .submit-attempt-container .submit:focus:not([disabled]) {
-  background: #C9712A;
-  color: #1C0A00;
+  background: var(--wba-accent-hover);
+  color: var(--wba-color-espresso);
 }
 
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .action .submit-attempt-container .submit[disabled] {
-  background: #F0E4CC;
-  color: #A08A6E;
+  background: var(--wba-color-sand);
+  color: var(--wba-color-stone);
   cursor: not-allowed;
   opacity: 1;
 }
@@ -353,8 +338,8 @@ body.view-in-course {
 /* "You have used 0 of 2 attempts". */
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .action .submission-feedback {
   margin: 0;
-  color: #8B6A50;
-  font-size: 14px;
+  color: var(--wba-color-clay);
+  font-size: var(--wba-font-size-caption);
 }
 
 /* Save as a teal text button; Show answer, Reset and Hint as quiet bordered
@@ -376,7 +361,7 @@ body.view-in-course {
 
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .action .problem-action-btn::before {
   font-family: "bootstrap-icons";
-  font-size: 14px;
+  font-size: var(--wba-font-size-caption);
   font-style: normal;
   font-weight: normal;
   line-height: 1;
@@ -409,38 +394,38 @@ body.view-in-course {
   max-width: none;
   margin: 0;
   padding: 6px 14px;
-  border: 1.5px solid #C4A882;
-  border-radius: 8px;
-  background: #FFFFFF;
-  color: #5A2D0C !important;
-  font-family: "DM Sans", sans-serif;
+  border: 1.5px solid var(--wba-color-bark);
+  border-radius: var(--wba-border-radius-md);
+  background: var(--wba-color-white);
+  color: var(--wba-color-deep-brown) !important;
+  font-family: var(--wba-font-family-brand-ui);
   font-size: 13.5px;
-  font-weight: 600;
+  font-weight: var(--wba-font-weight-semibold);
   line-height: 1.4;
   text-decoration: none;
-  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+  transition: background var(--wba-interaction-transition), border-color var(--wba-interaction-transition), color var(--wba-interaction-transition);
 }
 
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .action .problem-action-btn:hover:not([disabled]),
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .action .problem-action-btn:focus:not([disabled]),
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .action .problem-action-btn:active:not([disabled]) {
-  border-color: #6B3300;
-  background: #FBF4E6;
-  color: #1C0A00 !important;
+  border-color: var(--wba-color-deep-saffron);
+  background: var(--wba-color-linen);
+  color: var(--wba-color-espresso) !important;
 }
 
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .action .problem-action-btn.save {
   border-color: transparent;
   background: transparent;
-  color: #0C4E68 !important;
+  color: var(--wba-color-dharma-teal) !important;
 }
 
 /* Save hovers to a soft teal fill rather than an underline. */
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .action .problem-action-btn.save:hover:not([disabled]),
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .action .problem-action-btn.save:focus:not([disabled]) {
-  border-color: #B8D3DE;
-  background: #E3EFF4;
-  color: #093C52 !important;
+  border-color: var(--wba-info-border);
+  background: var(--wba-info-bg);
+  color: var(--wba-secondary-active) !important;
 }
 
 /* No underlines on any action button; the btn-link class adds them on hover. */
@@ -450,9 +435,9 @@ body.view-in-course {
 }
 
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .action .problem-action-btn[disabled] {
-  border-color: #E0D0B0;
-  background: #FFFFFF;
-  color: #A08A6E !important;
+  border-color: var(--wba-color-dusk);
+  background: var(--wba-color-white);
+  color: var(--wba-color-stone) !important;
   cursor: not-allowed;
 }
 
@@ -472,11 +457,11 @@ body.view-in-course {
   gap: 14px;
   margin-top: 26px;
   padding: 18px 22px;
-  border: 1px solid #C4A882;
-  border-radius: 12px;
-  background: #FDF6EC;
+  border: 1px solid var(--wba-color-bark);
+  border-radius: var(--wba-border-radius-lg);
+  background: var(--wba-color-parchment);
   box-shadow: none;
-  color: #5A2D0C;
+  color: var(--wba-color-deep-brown);
 }
 
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .notification.is-hidden {
@@ -499,9 +484,9 @@ body.view-in-course {
   width: auto;
   margin: 0;
   color: inherit;
-  font-family: "DM Sans", sans-serif;
-  font-size: 16px;
-  font-weight: 700;
+  font-family: var(--wba-font-family-brand-ui);
+  font-size: var(--wba-font-size-body-sm);
+  font-weight: var(--wba-font-weight-bold);
   line-height: 1.5;
 }
 
@@ -515,9 +500,9 @@ body.view-in-course {
   width: 30px;
   height: 30px;
   margin: 0;
-  border-radius: 50%;
-  background: #8B6A50;
-  color: #FFFFFF;
+  border-radius: var(--wba-border-radius-circle);
+  background: var(--wba-color-clay);
+  color: var(--wba-color-white);
   font-size: 15px;
   line-height: 1;
 }
@@ -528,9 +513,9 @@ body.view-in-course {
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .notification .icon.fa.fa-info-circle::before { content: "\f646" !important; }
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .notification .icon.fa.fa-exclamation-circle::before { content: "\f63c" !important; }
 /* Answer-shown banner: the eye from the Show answer button, in a circle like the others. */
-.view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .notification.general.notification-show-answer .icon { border-radius: 50%; background: #1B7A4B; }
+.view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .notification.general.notification-show-answer .icon { border-radius: var(--wba-border-radius-circle); background: var(--wba-success-text); }
 /* Green like the correct choice the answer highlights. */
-.view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .notification.general.notification-show-answer { border-color: #1B7A4B; background: #F1F8F3; color: #16603B; }
+.view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .notification.general.notification-show-answer { border-color: var(--wba-success-text); background: var(--wba-success-bg); color: var(--wba-success-text); }
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .notification.notification-show-answer .icon.fa::before { content: "\f341" !important; }
 /* Saved banner: a bookmark with a tick, to match the Save button's bookmark. */
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .notification .icon.fa.fa-save::before { content: "\f196" !important; }
@@ -538,58 +523,58 @@ body.view-in-course {
 
 /* Saved (not yet graded) and gentle alerts: yellow. */
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .notification.warning {
-  border-color: #E3B341;
-  background: #FFF8E1;
-  color: #6B4A00;
+  border-color: var(--wba-warning-border);
+  background: var(--wba-warning-bg);
+  color: var(--wba-warning-text);
 }
 
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .notification.warning .icon {
-  background: #D99A0B;
+  background: var(--wba-warning-icon);
 }
 
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .notification.success {
-  border-color: #1B7A4B;
-  background: #F1F8F3;
-  color: #16603B;
+  border-color: var(--wba-success-text);
+  background: var(--wba-success-bg);
+  color: var(--wba-success-text);
 }
 
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .notification.success .icon {
-  background: #1B7A4B;
+  background: var(--wba-success-text);
 }
 
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .notification.error {
-  border-color: #B3261E;
-  background: #FDF2F1;
-  color: #8E1E17;
+  border-color: var(--wba-color-danger);
+  background: var(--wba-error-bg);
+  color: var(--wba-color-danger-dark);
 }
 
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .notification.error .icon {
-  background: #B3261E;
+  background: var(--wba-color-danger);
 }
 
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .notification.general,
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .notification.problem-hint {
-  border-color: #0C4E68;
-  background: #F1F7FA;
-  color: #0A3F55;
+  border-color: var(--wba-color-dharma-teal);
+  background: var(--wba-info-bg-light);
+  color: var(--wba-secondary-active);
 }
 
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .notification.general .icon,
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .notification.problem-hint .icon {
-  border-radius: 8px;
-  background: #0C4E68;
+  border-radius: var(--wba-border-radius-md);
+  background: var(--wba-color-dharma-teal);
 }
 
 .view-in-course .xmodule_display.xmodule_ProblemBlock div.problem .notification .notification-btn {
   min-height: 36px;
   padding: 7px 14px;
-  border: 1.5px solid #C4A882;
+  border: 1.5px solid var(--wba-color-bark);
   border-radius: 10px;
-  background: #FFFFFF;
-  color: #5A2D0C;
-  font-family: "DM Sans", sans-serif;
+  background: var(--wba-color-white);
+  color: var(--wba-color-deep-brown);
+  font-family: var(--wba-font-family-brand-ui);
   font-size: 13.5px;
-  font-weight: 600;
+  font-weight: var(--wba-font-weight-semibold);
 }
 
 /* Staff-only Submission history / Staff debug info links under a problem:
@@ -610,22 +595,22 @@ body.view-in-course {
   border: 0;
   border-radius: 0;
   background: transparent;
-  color: #A08A6E;
-  font-family: "DM Sans", sans-serif;
-  font-size: 12px;
-  font-weight: 500;
+  color: var(--wba-color-stone);
+  font-family: var(--wba-font-family-brand-ui);
+  font-size: var(--wba-font-size-label);
+  font-weight: var(--wba-font-weight-medium);
   letter-spacing: 0;
   line-height: 1.4;
   text-decoration: none;
   text-transform: none;
   white-space: nowrap;
-  transition: color 150ms ease;
+  transition: color var(--wba-interaction-transition);
 }
 
 .view-in-course .wrap-instructor-info .instructor-info-action:hover,
 .view-in-course .wrap-instructor-info .instructor-info-action:focus {
   background: transparent;
-  color: #5A2D0C;
+  color: var(--wba-color-deep-brown);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -641,20 +626,20 @@ body.view-in-course {
 /* ===================================================================== */
 
 .view-in-course .xmodule_display.xmodule_HtmlBlock {
-  color: #3A2A1C;
+  color: var(--wba-color-umber);
 }
 
 .view-in-course .xmodule_display.xmodule_HtmlBlock p,
 .view-in-course .xmodule_display.xmodule_HtmlBlock li {
-  color: #3A2A1C;
-  font-size: 16px;
+  color: var(--wba-color-umber);
+  font-size: var(--wba-font-size-body-sm);
   line-height: 1.8;
 }
 
 .view-in-course .xmodule_display.xmodule_HtmlBlock h1,
 .view-in-course .xmodule_display.xmodule_HtmlBlock h2 {
-  color: #1C0A00;
-  font-weight: 600;
+  color: var(--wba-color-espresso);
+  font-weight: var(--wba-font-weight-semibold);
   line-height: 1.35;
 }
 
@@ -663,26 +648,26 @@ body.view-in-course {
 }
 
 .view-in-course .xmodule_display.xmodule_HtmlBlock h3 {
-  color: #6B3300;
-  font-size: 16px;
-  font-weight: 700;
+  color: var(--wba-color-deep-saffron);
+  font-size: var(--wba-font-size-body-sm);
+  font-weight: var(--wba-font-weight-bold);
   line-height: 1.5;
 }
 
 .view-in-course .xmodule_display.xmodule_HtmlBlock h4,
 .view-in-course .xmodule_display.xmodule_HtmlBlock h5,
 .view-in-course .xmodule_display.xmodule_HtmlBlock h6 {
-  color: #1C0A00;
-  font-weight: 700;
+  color: var(--wba-color-espresso);
+  font-weight: var(--wba-font-weight-bold);
 }
 
 .view-in-course .xmodule_display.xmodule_HtmlBlock blockquote {
-  margin: 20px 0;
+  margin: var(--wba-spacing-5) 0;
   padding: 18px 22px;
   border: 0;
   border-radius: 10px;
-  background: #FDF6EC;
-  color: #1C0A00;
+  background: var(--wba-color-parchment);
+  color: var(--wba-color-espresso);
   font-size: 17px;
   line-height: 2;
 }
@@ -695,7 +680,7 @@ body.view-in-course {
 
 .view-in-course .xmodule_display.xmodule_HtmlBlock hr {
   border: 0;
-  border-top: 1px solid #EFE2CE;
+  border-top: 1px solid var(--wba-color-sand);
 }
 
 .view-in-course .xmodule_display.xmodule_HtmlBlock table {
@@ -705,13 +690,13 @@ body.view-in-course {
 .view-in-course .xmodule_display.xmodule_HtmlBlock th,
 .view-in-course .xmodule_display.xmodule_HtmlBlock td {
   padding: 10px 14px;
-  border: 1px solid #E0D0B0;
+  border: 1px solid var(--wba-color-dusk);
 }
 
 .view-in-course .xmodule_display.xmodule_HtmlBlock th {
-  background: #FDF6EC;
-  color: #1C0A00;
-  font-weight: 600;
+  background: var(--wba-color-parchment);
+  color: var(--wba-color-espresso);
+  font-weight: var(--wba-font-weight-semibold);
 }
 
 /* ===================================================================== */
@@ -721,78 +706,77 @@ body.view-in-course {
 /* Rounded frame on parchment, as the design's 16:9 video box. */
 .view-in-course .xmodule_display.xmodule_VideoBlock .video .tc-wrapper {
   overflow: hidden;
-  border: 1px solid #E0D0B0;
+  border: 1px solid var(--wba-color-dusk);
   border-radius: 14px;
-  background: #FDF6EC;
+  background: var(--wba-color-parchment);
 }
 
 .view-in-course .xmodule_display.xmodule_VideoBlock .video .video-wrapper {
-  background: #1C0A00;
+  background: var(--wba-color-espresso);
 }
 
-/* Control bar: espresso, with a saffron progress line. */
+/* Control bar: the player's default grey, with a saffron progress line. */
 .view-in-course .xmodule_display.xmodule_VideoBlock .video .video-wrapper .video-controls {
   border-top: 0;
-  background: #1C0A00;
-  color: #FDF6EC;
+  color: var(--wba-color-parchment);
 }
 
 .view-in-course .xmodule_display.xmodule_VideoBlock .video .video-wrapper .video-controls .slider {
   border-color: transparent;
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(var(--wba-color-white-rgb), 0.18);
 }
 
 /* The played part of the progress line (.ui-widget-header). */
 .view-in-course .xmodule_display.xmodule_VideoBlock .video .video-wrapper .video-controls .slider .ui-widget-header {
-  border-color: #E8873A;
-  background: #E8873A;
+  border-color: var(--wba-color-saffron);
+  background: var(--wba-color-saffron);
 }
 
 .view-in-course .xmodule_display.xmodule_VideoBlock .video .video-wrapper .video-controls .slider .ui-slider-handle {
-  border-color: #E8873A;
-  background: #E8873A;
+  border-color: var(--wba-color-saffron);
+  background: var(--wba-color-saffron);
   box-shadow: none;
 }
 
 .view-in-course .xmodule_display.xmodule_VideoBlock .video .video-wrapper .video-controls .control,
 .view-in-course .xmodule_display.xmodule_VideoBlock .video .video-wrapper .video-controls button {
-  color: rgba(253, 246, 236, 0.85);
+  color: rgba(var(--wba-color-parchment-rgb), 0.85);
 }
 
 .view-in-course .xmodule_display.xmodule_VideoBlock .video .video-wrapper .video-controls .control:hover,
 .view-in-course .xmodule_display.xmodule_VideoBlock .video .video-wrapper .video-controls .control:focus,
 .view-in-course .xmodule_display.xmodule_VideoBlock .video .video-wrapper .video-controls button:hover,
 .view-in-course .xmodule_display.xmodule_VideoBlock .video .video-wrapper .video-controls button:focus {
-  color: #E8873A;
+  color: var(--wba-color-saffron);
 }
 
 .view-in-course .xmodule_display.xmodule_VideoBlock .video .video-wrapper .video-controls .vidtime {
-  color: rgba(253, 246, 236, 0.7);
+  color: rgba(var(--wba-color-parchment-rgb), 0.7);
   font-variant-numeric: tabular-nums;
 }
 
 /* Transcript panel beside or under the video. */
 .view-in-course .xmodule_display.xmodule_VideoBlock .video .subtitles {
-  background: #FFFFFF;
+  background: var(--wba-color-white);
 }
 
 .view-in-course .xmodule_display.xmodule_VideoBlock .video .subtitles .subtitles-menu li {
-  color: #5A2D0C;
+  color: var(--wba-color-deep-brown);
 }
 
 .view-in-course .xmodule_display.xmodule_VideoBlock .video .subtitles .subtitles-menu li.current {
-  color: #1C0A00;
-  font-weight: 600;
+  color: var(--wba-color-espresso);
+  font-weight: var(--wba-font-weight-semibold);
 }
 
 .view-in-course .xmodule_display.xmodule_VideoBlock .video .subtitles .subtitles-menu li:hover {
-  color: #6B3300;
+  color: var(--wba-color-deep-saffron);
 }
 
 /* Downloads and transcript links below the video. */
 .view-in-course .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads a,
 .view-in-course .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .btn-link {
-  color: #0C4E68;
+  color: var(--wba-color-dharma-teal);
 }
 
 /* Keep prebuilt XBlock UI controls in Noto Serif Tibetan. */

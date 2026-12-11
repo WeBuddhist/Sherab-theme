@@ -154,6 +154,93 @@ Command for setting theme as sherab.org:
 
 * tutor local do settheme sherab-theme/(your cloned folder name)
 
+Design system (shared LMS and Studio styling):
+----------------------------------------------
+
+The Django pages of LMS and Studio share one set of design tokens: colours,
+fonts, font sizes, weights, spacing, radius, transitions. It is the Django-page
+counterpart of brand-openedx's paragon/_variables.scss, which every MFE is
+built on: names and values follow that file wherever the theme value plays the
+same role.
+
+Files:
+
+* lms/static/custom_css/wba-design-system.css: the tokens, as CSS variables
+  (--wba-*). One file for both sides.
+
+* lms/static/custom_css/wba-fonts.css and cms/static/custom_css/wba-fonts.css:
+  @font-face for DM Sans, Noto Serif Tibetan, Jomolhari. Keep the two
+  identical.
+
+Where they are linked:
+
+* lms/templates/main.html: fonts + tokens, before the other custom_css files.
+  Covers almost every LMS page, including the Learning MFE unit iframe.
+
+* lms/templates/footer.html: fonts + tokens again, for main_django.html pages
+  (wiki, logout, OAuth authorize).
+
+* lms/templates/certificates/_accomplishment-rendering.html: tokens only
+  (certificate.css declares its own size-adjusted fonts).
+
+* cms/templates/base.html and cms/templates/container_chromeless.html:
+  Studio's own wba-fonts.css, and the tokens file from the LMS URL
+  (${settings.LMS_ROOT_URL}/static/Sherab-theme/custom_css/wba-design-system.css?v=N).
+  Bump ?v=N in both templates whenever the tokens file changes, or browsers
+  keep the old copy.
+
+Using a token in any theme CSS file:
+
+* color: var(--wba-color-saffron);
+
+* background: rgba(var(--wba-color-parchment-rgb), 0.85);   (colour with opacity)
+
+Rules for adding or changing a token:
+
+* Same value and role as a brand-openedx variable: use the brand name and value.
+
+* A colour close to a brand colour: use the brand value.
+
+* Spacing or radius that fits the brand scale (4px steps): add the step,
+  e.g. --wba-spacing-5: 20px.
+
+* No brand equivalent: a theme token, marked "theme" in the file.
+
+* One-off layout numbers (1px borders, widths) stay as plain values.
+
+Why two font files, and how to get to one:
+Browsers only load a font from another domain if the server sends an
+Access-Control-Allow-Origin header. LMS and Studio are different domains, and
+Tutor serves static files (uWSGI static-map, tutor/templates/.../uwsgi.ini)
+without that header, so each side serves its own font files (lms/static/fonts,
+cms/static/fonts). CSS files have no such limit, which is why Studio can link
+the LMS tokens file. To use one font file, a Tutor plugin can add the header
+for /static/* on the LMS through the "caddyfile-lms" patch, allowing the Studio
+domain; then Studio links the LMS wba-fonts.css and cms/static/fonts plus
+cms/static/custom_css/wba-fonts.css can go. This works where Caddy serves the
+site; behind another proxy, add the header there.
+
+Checking after a change (DevTools, with Network > Disable cache on):
+
+* The files open: <LMS>/static/Sherab-theme/custom_css/wba-design-system.css,
+  <LMS>/static/Sherab-theme/custom_css/wba-fonts.css,
+  <Studio>/static/studio/Sherab-theme/custom_css/wba-fonts.css.
+
+* The tokens are on the page: in the Console,
+  getComputedStyle(document.documentElement).getPropertyValue('--wba-color-saffron')
+  returns #E8873A. For the Studio unit iframe, pick the iframe in the
+  Console's context dropdown first.
+
+* Network, filter "wba-": both files load (200) on LMS pages, a Learning unit,
+  the instructor dashboard, a certificate (tokens only), Studio pages and an
+  authoring unit.
+
+* Network, filter "font": fonts come from each side's own domain, with no
+  CORS errors in the Console.
+
+* Inspecting an element shows var(--wba-...) in Styles and the real value in
+  Computed.
+
 Additional Resources:
 ---------------------
 

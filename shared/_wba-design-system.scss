@@ -52,6 +52,9 @@
   --wba-cert-peach: #F0B484;
   --wba-cert-gold: #DEAD2D;
   --wba-cert-gold-dark: #8A5D00;
+  --wba-cert-page-bg: #F8F8F8;          /* page behind the certificate */
+  --wba-cert-divider: #DEDBDB;          /* line above the signatures */
+  --wba-cert-text-dark: #222222;        /* mobile app "certificate is ready" message */
 
   /* Same colours as R, G, B, for rgba(): rgba(var(--wba-color-parchment-rgb), 0.85) */
   --wba-color-white-rgb: 255, 255, 255;
@@ -103,6 +106,14 @@
   --wba-font-family-course-content: "Jomolhari", "DM Sans", "Noto Serif Tibetan", "Segoe UI", Roboto, sans-serif;
   /* theme: certificate headings (brand's has no Jomolhari) */
   --wba-font-family-brand-display: "Cormorant Garamond", "Noto Serif Tibetan", "Jomolhari", Georgia, serif;
+
+  /* Tibetan rule: fixed interface text in Noto Serif Tibetan (the lists above),
+     user-entered text (names, course titles, course content) in Jomolhari.
+     Jomolhari and Noto only cover the Tibetan range, so the order between them
+     changes Tibetan text only; English keeps DM Sans / Cormorant.
+     User-entered text in DM Sans: use --wba-font-family-course-content.
+     theme: user-entered text in the Cormorant heading style (certificate name, course title) */
+  --wba-font-family-brand-display-content: "Cormorant Garamond", "Jomolhari", "Noto Serif Tibetan", Georgia, serif;
 
   --wba-font-size-label: 12px;          /* = brand $font-size-label */
   --wba-font-size-caption: 14px;        /* = brand $font-size-caption */

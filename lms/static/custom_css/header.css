@@ -74,7 +74,7 @@
 
 .site-nav a,
 .site-nav button {
-    font-family: 'DM Sans', 'Noto Serif Tibetan', "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+    font-family: var(--wba-font-family-brand-ui) !important;
 }
 
 .site-nav a {
@@ -90,7 +90,7 @@
 
 @media (min-width: 601px) {
     .site-nav {
-        padding: 0 24px;
+        padding: 0 var(--wba-spacing-6);
     }
 }
 
@@ -98,33 +98,33 @@
    inset, so its edges line up with the content beneath. */
 @media (min-width: 1000px) {
     .site-nav {
-        padding: 0 max(48px, calc((100% - 1120px) / 2));
+        padding: 0 max(var(--wba-spacing-12), calc((100% - 1120px) / 2));
     }
 }
 
 @media (min-width: 1600px) {
     .site-nav {
-        padding: 0 max(48px, calc((100% - 1360px) / 2));
+        padding: 0 max(var(--wba-spacing-12), calc((100% - 1360px) / 2));
     }
 }
 
 @media (min-width: 2000px) {
     .site-nav {
-        padding: 0 max(48px, calc((100% - 1480px) / 2));
+        padding: 0 max(var(--wba-spacing-12), calc((100% - 1480px) / 2));
     }
 }
 
 .nav-left {
     display: flex;
     align-items: center;
-    gap: 24px;
+    gap: var(--wba-spacing-6);
     min-width: 0;
 }
 
 .nav-actions {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: var(--wba-spacing-4);
     flex-shrink: 0;
 }
 
@@ -137,18 +137,18 @@
     position: relative;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--wba-spacing-2);
     min-width: 0;
     overflow: hidden;
-    padding: 8px;
+    padding: var(--wba-spacing-2);
     margin-left: -8px;
-    border-radius: 8px;
-    transition: background 150ms ease-out, opacity 150ms ease-out;
+    border-radius: var(--wba-border-radius-md);
+    transition: background var(--wba-interaction-transition), opacity var(--wba-interaction-transition);
 }
 
 .nav-brand:hover,
 .nav-brand-lock:hover {
-    background: #F0E4CC;
+    background: var(--wba-color-sand);
 }
 
 .nav-brand:active,
@@ -168,9 +168,9 @@
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
-    color: #1C0A00;
-    font-size: 18px;
-    font-weight: 600;
+    color: var(--wba-color-espresso);
+    font-size: var(--wba-font-size-body);
+    font-weight: var(--wba-font-weight-semibold);
     line-height: 1.35;
     letter-spacing: -0.2px;
     white-space: nowrap;
@@ -186,7 +186,7 @@
     bottom: 1px;
     height: 2px;
     border-radius: 2px;
-    background: #E8873A;
+    background: var(--wba-color-saffron);
 }
 
 /* ---------------------------------------------------------------- nav links */
@@ -194,7 +194,7 @@
 .site-nav .nav-links {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: var(--wba-spacing-1);
     flex-shrink: 0;
 }
 
@@ -203,14 +203,14 @@
    purely so the focus-visible outline further down renders rounded. */
 .site-nav .nav-link {
     position: relative;
-    padding: 8px 12px;
-    border-radius: 8px;
-    color: #5A2D0C !important;
-    font-size: 14px;
-    font-weight: 500;
+    padding: var(--wba-spacing-2) var(--wba-spacing-3);
+    border-radius: var(--wba-border-radius-md);
+    color: var(--wba-color-deep-brown) !important;
+    font-size: var(--wba-font-size-caption);
+    font-weight: var(--wba-font-weight-medium);
     line-height: 1.55;
     white-space: nowrap;
-    transition: color 150ms ease-out;
+    transition: color var(--wba-interaction-transition);
 }
 
 .site-nav .nav-link::after {
@@ -221,14 +221,14 @@
     bottom: 1px;
     height: 2px;
     border-radius: 2px;
-    background: #E8873A;
+    background: var(--wba-color-saffron);
     transform: scaleX(0);
     transform-origin: left center;
-    transition: transform 150ms ease-out;
+    transition: transform var(--wba-interaction-transition);
 }
 
 .site-nav .nav-link:hover {
-    color: #1C0A00 !important;
+    color: var(--wba-color-espresso) !important;
 }
 
 .site-nav .nav-link:hover::after {
@@ -236,17 +236,17 @@
 }
 
 .site-nav .nav-link:active {
-    color: #1C0A00 !important;
+    color: var(--wba-color-espresso) !important;
 }
 
 .site-nav .nav-link:active::after {
     transform: scaleX(1);
-    background: #6B3300;
+    background: var(--wba-color-deep-saffron);
 }
 
 .site-nav .nav-link-active {
-    color: #1C0A00 !important;
-    font-weight: 600;
+    color: var(--wba-color-espresso) !important;
+    font-weight: var(--wba-font-weight-semibold);
 }
 
 .site-nav .nav-link-active::after {
@@ -275,15 +275,15 @@
     height: 44px;
     padding: 0 !important;
     border: none !important;
-    border-radius: 9999px;
+    border-radius: var(--wba-border-radius-full);
     background: none !important;
-    color: #5A2D0C !important;
+    color: var(--wba-color-deep-brown) !important;
     cursor: pointer;
     flex-shrink: 0;
     outline: none;
     box-shadow: none !important;
     text-shadow: none !important;
-    transition: background 150ms ease-out, color 150ms ease-out;
+    transition: background var(--wba-interaction-transition), color var(--wba-interaction-transition);
 }
 
 .nav-locale svg {
@@ -300,17 +300,17 @@
 }
 
 .nav-locale:hover {
-    background: #F0E4CC !important;
-    color: #1C0A00 !important;
+    background: var(--wba-color-sand) !important;
+    color: var(--wba-color-espresso) !important;
 }
 
 .nav-locale:active {
-    background: #E0D0B0 !important;
+    background: var(--wba-color-dusk) !important;
 }
 
 .nav-locale[aria-expanded="true"] {
-    background: #F0E4CC !important;
-    color: #E8873A !important;
+    background: var(--wba-color-sand) !important;
+    color: var(--wba-color-saffron) !important;
 }
 
 .nav-burger svg {
@@ -331,37 +331,37 @@
     width: 44px;
     height: 44px;
     padding: 0 !important;
-    border: 2px solid #F0E4CC !important;
-    border-radius: 9999px;
-    background: #E8873A !important;
-    color: #1C0A00 !important;
-    font-size: 14px !important;
-    font-weight: 700 !important;
+    border: 2px solid var(--wba-color-sand) !important;
+    border-radius: var(--wba-border-radius-full);
+    background: var(--wba-color-saffron) !important;
+    color: var(--wba-color-espresso) !important;
+    font-size: var(--wba-font-size-caption) !important;
+    font-weight: var(--wba-font-weight-bold) !important;
     letter-spacing: 0.3px;
     cursor: pointer;
     flex-shrink: 0;
     outline: none;
-    box-shadow: 0 0 0 0 #F0E4CC;
+    box-shadow: 0 0 0 0 var(--wba-color-sand);
     text-shadow: none !important;
-    transition: box-shadow 150ms ease-out;
+    transition: box-shadow var(--wba-interaction-transition);
 }
 
 /* Solid, not alpha-blended: the border above is fully opaque sand, and a
    semi-transparent ring here would blend to a visibly different shade right where
    the two meet. Hover and open are told apart by ring thickness, not opacity. */
 .nav-profile:hover {
-    box-shadow: 0 0 0 3px #F0E4CC;
+    box-shadow: 0 0 0 3px var(--wba-color-sand);
 }
 
 .nav-profile[aria-expanded="true"] {
-    box-shadow: 0 0 0 5px #F0E4CC;
+    box-shadow: 0 0 0 5px var(--wba-color-sand);
 }
 
 .nav-profile:hover,
 .nav-profile:active,
 .nav-profile:focus {
-    background: #E8873A !important;
-    color: #1C0A00 !important;
+    background: var(--wba-color-saffron) !important;
+    color: var(--wba-color-espresso) !important;
     text-shadow: none !important;
 }
 
@@ -371,17 +371,17 @@
    interpolate with a spread value. */
    .nav-profile:focus:not(:disabled),
    .nav-profile:active:not(:disabled) {
-       box-shadow: 0 0 0 0 #F0E4CC;
+       box-shadow: 0 0 0 0 var(--wba-color-sand);
    }
    
    .nav-profile:hover:focus:not(:disabled),
    .nav-profile:hover:active:not(:disabled) {
-       box-shadow: 0 0 0 3px #F0E4CC;
+       box-shadow: 0 0 0 3px var(--wba-color-sand);
    }
    
    .nav-profile[aria-expanded="true"]:focus:not(:disabled),
    .nav-profile[aria-expanded="true"]:active:not(:disabled) {
-       box-shadow: 0 0 0 5px #F0E4CC;
+       box-shadow: 0 0 0 5px var(--wba-color-sand);
    }
 
 /* Just fills the button - the border and the round clip both belong to
@@ -408,49 +408,49 @@
 .site-nav .nav-auth {
     display: inline-flex;
     align-items: center;
-    padding: 8px 16px;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 500;
+    padding: var(--wba-spacing-2) var(--wba-spacing-4);
+    border-radius: var(--wba-border-radius-md);
+    font-size: var(--wba-font-size-caption);
+    font-weight: var(--wba-font-weight-medium);
     line-height: 1.55;
     white-space: nowrap;
     cursor: pointer;
     box-sizing: border-box;
-    transition: background 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+    transition: background var(--wba-interaction-transition), border-color var(--wba-interaction-transition), color var(--wba-interaction-transition);
 }
 
 .site-nav .nav-auth-register {
-    border: 2px solid #6B3300;
+    border: 2px solid var(--wba-color-deep-saffron);
     background: none;
-    color: #6B3300 !important;
+    color: var(--wba-color-deep-saffron) !important;
 }
 
 .site-nav .nav-auth-register:hover {
-    border-color: #8B4400;
-    background: rgba(107, 51, 0, 0.08);
-    color: #8B4400 !important;
+    border-color: var(--wba-primary-hover);
+    background: rgba(var(--wba-color-deep-saffron-rgb), 0.08);
+    color: var(--wba-primary-hover) !important;
 }
 
 .site-nav .nav-auth-register:active {
-    border-color: #4F2500;
-    background: rgba(107, 51, 0, 0.16);
-    color: #4F2500 !important;
+    border-color: var(--wba-primary-active);
+    background: rgba(var(--wba-color-deep-saffron-rgb), 0.16);
+    color: var(--wba-primary-active) !important;
 }
 
 /* Saffron never carries white label text; the accent contrast token is espresso. */
 .site-nav .nav-auth-signin {
     border: 2px solid transparent;
-    background: #E8873A;
-    color: #1C0A00 !important;
+    background: var(--wba-color-saffron);
+    color: var(--wba-color-espresso) !important;
 }
 
 .site-nav .nav-auth-signin:hover {
-    background: #C9712A;
-    color: #1C0A00 !important;
+    background: var(--wba-accent-hover);
+    color: var(--wba-color-espresso) !important;
 }
 
 .site-nav .nav-auth-signin:active {
-    background: #B05E1A;
+    background: var(--wba-accent-active);
 }
 
 /* ---------------------------------------------------------------- dropdown shell */
@@ -546,29 +546,29 @@
 
 .nav-menu-item svg {
     flex-shrink: 0;
-    color: #8B6A50;
-    transition: color 150ms ease-out;
+    color: var(--wba-color-clay);
+    transition: color var(--wba-interaction-transition);
 }
 
 .nav-menu-item:hover {
-    background: #F0E4CC !important;
-    color: #1C0A00 !important;
+    background: var(--wba-color-sand) !important;
+    color: var(--wba-color-espresso) !important;
 }
 
 .nav-menu-item:active {
-    background: #E0D0B0;
+    background: var(--wba-color-dusk);
 }
 
 .nav-menu-item[aria-current="page"],
 .nav-menu-item[aria-checked="true"] {
-    background: #F0E4CC;
-    color: #1C0A00 !important;
-    font-weight: 600 !important;
+    background: var(--wba-color-sand);
+    color: var(--wba-color-espresso) !important;
+    font-weight: var(--wba-font-weight-semibold) !important;
 }
 
 .nav-menu-item[aria-current="page"] svg,
 .nav-menu-item[aria-checked="true"] svg {
-    color: #E8873A;
+    color: var(--wba-color-saffron);
 }
 
 /* The selected marker sits inside the shell padding, vertically centred on the row. */
@@ -580,21 +580,21 @@
     width: 3px;
     height: 16px;
     border-radius: 2px;
-    background: #E8873A;
+    background: var(--wba-color-saffron);
     transform: translateY(-50%);
 }
 
 .nav-menu-sep {
     height: 1px;
-    margin: 4px 8px;
-    background: #F0E4CC;
+    margin: var(--wba-spacing-1) var(--wba-spacing-2);
+    background: var(--wba-color-sand);
 }
 
 .nav-menu-label {
-    padding: 8px 12px 4px;
-    color: #8B6A50;
-    font-size: 12px;
-    font-weight: 700;
+    padding: var(--wba-spacing-2) var(--wba-spacing-3) var(--wba-spacing-1);
+    color: var(--wba-color-clay);
+    font-size: var(--wba-font-size-label);
+    font-weight: var(--wba-font-weight-bold);
     line-height: 1.4;
     letter-spacing: 2px;
     text-transform: uppercase;
@@ -602,20 +602,20 @@
 
 /* Sign out is deliberately set apart from the rest of the menu. */
 .nav-menu-signout {
-    color: #8A5A3A !important;
+    color: var(--wba-color-terracotta) !important;
 }
 
 .nav-menu-signout svg {
-    color: #C08A60;
+    color: var(--wba-color-terracotta-light);
 }
 
 .nav-menu-signout:hover {
-    background: #FBEFE6 !important;
-    color: #7A3F1E !important;
+    background: var(--wba-color-blush) !important;
+    color: var(--wba-color-terracotta-dark) !important;
 }
 
 .nav-menu-signout:hover svg {
-    color: #7A3F1E;
+    color: var(--wba-color-terracotta-dark);
 }
 
 /* ---------------------------------------------------------------- identity block */
@@ -623,8 +623,8 @@
 .nav-menu-id {
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 8px 12px;
+    gap: var(--wba-spacing-2);
+    padding: var(--wba-spacing-2) var(--wba-spacing-3);
 }
 
 /* Border and round clip belong here, on the one shape, for the same reason as
@@ -638,12 +638,12 @@
     flex-shrink: 0;
     width: 32px;
     height: 32px;
-    border: 1.5px solid #F0E4CC !important;
-    border-radius: 9999px;
-    background: #E8873A !important;
-    color: #1C0A00 !important;
-    font-size: 14px !important;
-    font-weight: 700 !important;
+    border: 1.5px solid var(--wba-color-sand) !important;
+    border-radius: var(--wba-border-radius-full);
+    background: var(--wba-color-saffron) !important;
+    color: var(--wba-color-espresso) !important;
+    font-size: var(--wba-font-size-caption) !important;
+    font-weight: var(--wba-font-weight-bold) !important;
     letter-spacing: 0.3px;
     padding: 0;
 }
@@ -691,8 +691,8 @@ img.nav-menu-id-avatar {
 }
 
 .nav-menu-id-email {
-    color: #8B6A50;
-    font-size: 12px !important;
+    color: var(--wba-color-clay);
+    font-size: var(--wba-font-size-label) !important;
     line-height: 1.4;
 }
 
@@ -709,7 +709,7 @@ img.nav-menu-id-avatar {
    render even though the brand UI face does not cover them. */
 .lang-native {
     font-family: 'DM Sans', 'Noto Serif Tibetan', "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Noto Sans SC", sans-serif;
-    font-size: 14px !important;
+    font-size: var(--wba-font-size-caption) !important;
     line-height: 1.55 !important;
     white-space: nowrap;
 }
@@ -719,7 +719,7 @@ img.nav-menu-id-avatar {
 .lang-tick {
     flex-shrink: 0;
     margin-left: auto;
-    padding-left: 12px;
+    padding-left: var(--wba-spacing-3);
     opacity: 0;
 }
 
@@ -729,7 +729,7 @@ img.nav-menu-id-avatar {
 
 /* The tick keeps the saffron of a selected row rather than the muted icon colour. */
 .nav-menu-item .lang-tick {
-    color: #E8873A;
+    color: var(--wba-color-saffron);
 }
 
 /* ---------------------------------------------------------------- focus */
@@ -753,12 +753,12 @@ img.nav-menu-id-avatar {
 .nav-locale:focus-visible,
 .nav-profile:focus-visible,
 .site-nav .nav-auth:focus-visible {
-    outline: 3px solid #0C4E68 !important;
+    outline: 3px solid var(--wba-color-dharma-teal) !important;
     outline-offset: 3px;
 }
 
 .nav-menu-item:focus-visible {
-    outline: 3px solid #0C4E68 !important;
+    outline: 3px solid var(--wba-color-dharma-teal) !important;
     outline-offset: -3px;
 }
 
@@ -829,6 +829,6 @@ img.nav-menu-id-avatar {
    with an ellipsis before the links would be pushed off. */
 @media (min-width: 601px) and (max-width: 899px) {
     .nav-left {
-        gap: 16px;
+        gap: var(--wba-spacing-4);
     }
 }

@@ -32,14 +32,14 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: var(--wba-spacing-2);
     width: 100%;
     min-width: 0;
     height: 64px;
-    padding: 0 16px;
-    background: #FFFFFF;
-    border-bottom: 1px solid #E0D0B0;
-    font-family: 'DM Sans', 'Noto Serif Tibetan', "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+    padding: 0 var(--wba-spacing-4);
+    background: var(--wba-color-white);
+    border-bottom: 1px solid var(--wba-color-dusk);
+    font-family: var(--wba-font-family-brand-ui) !important;
     box-sizing: border-box;
     /* The platform sets `antialiased` further up the page, which thins every
        glyph in the bar and its menus - same colour as the MFE, but visibly
@@ -468,11 +468,11 @@
     /* Matches the border-radius below, not the 8px step: padding smaller than the
        corner radius leaves a sliver where the curve cuts into the content box, so a
        row flush against the edge has its icon visibly touch the curve. */
-    padding: 12px;
-    border: 1px solid #E0D0B0;
-    border-radius: 12px;
-    background: #FFFFFF;
-    box-shadow: 0 12px 32px rgba(28, 10, 0, 0.13);
+    padding: var(--wba-spacing-3);
+    border: 1px solid var(--wba-color-dusk);
+    border-radius: var(--wba-border-radius-lg);
+    background: var(--wba-color-white);
+    box-shadow: 0 12px 32px rgba(var(--wba-color-espresso-rgb), 0.13);
     transform-origin: top right;
     /* Every dropdown anchors below the same fixed-height bar at every width, so the
        cap belongs here rather than in the mobile block: a long list (the language
@@ -519,15 +519,15 @@
     position: relative;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--wba-spacing-2);
     width: 100%;
-    padding: 8px 12px;
+    padding: var(--wba-spacing-2) var(--wba-spacing-3);
     border: none;
-    border-radius: 8px;
+    border-radius: var(--wba-border-radius-md);
     background: transparent;
-    color: #5A2D0C !important;
-    font-size: 14px !important;
-    font-weight: 500 !important;
+    color: var(--wba-color-deep-brown) !important;
+    font-size: var(--wba-font-size-caption) !important;
+    font-weight: var(--wba-font-weight-medium) !important;
     /* Flagged, like .lang-native below: the platform's base stylesheet sets a
        16px line-height on menu links, which shortens the row by ~6px. */
     line-height: 1.55 !important;
@@ -541,7 +541,7 @@
     margin: 0;
     box-shadow: none !important;
     text-shadow: none !important;
-    transition: background 150ms ease-out, color 150ms ease-out;
+    transition: background var(--wba-interaction-transition), color var(--wba-interaction-transition);
 }
 
 .nav-menu-item svg {
@@ -680,9 +680,9 @@ img.nav-menu-id-avatar {
 }
 
 .nav-menu-id-name {
-    color: #1C0A00;
-    font-size: 14px !important;
-    font-weight: 600 !important;
+    color: var(--wba-color-espresso);
+    font-size: var(--wba-font-size-caption) !important;
+    font-weight: var(--wba-font-weight-semibold) !important;
     /* Explicit taller line box: identity names can be Tibetan or other tall
        scripts; overflow:hidden above clips to this height (same rationale as
        .nav-course-title). 2.2 gives enough headroom for vowel marks and

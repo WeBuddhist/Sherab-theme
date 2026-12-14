@@ -1,0 +1,173 @@
+/*
+ * WeBuddhist Academy design system: shared tokens for the Django pages.
+ *
+ * One source for both sides. Plain CSS: edit it like any CSS file. The theme's
+ * Sass build copies it, through lms/static/sass/wba-design-system.scss and
+ * cms/static/sass/wba-design-system.scss, into lms/static/css/ and
+ * cms/static/css/ (generated, not committed), linked as css/wba-design-system.css
+ * from lms main.html, footer.html, certificates/_accomplishment-rendering.html
+ * and cms base.html, container_chromeless.html.
+ *
+ * Dev: the Sass watcher doesn't watch shared/. After editing, re-save one of
+ * the entry files above, or run: tutor dev restart watchthemes
+ *
+ * Values come from what the theme uses. Names and values follow
+ * brand-openedx paragon/_variables.scss (what every MFE is built on) wherever
+ * the theme value plays the same role; "= brand" marks those. Others are
+ * marked "theme": values the brand has no variable for.
+ *
+ * Use in any theme CSS file:   color: var(--wba-color-saffron);
+ * Colour with opacity:         background: rgba(var(--wba-color-parchment-rgb), 0.85);
+ *
+ * Fonts are not here: see shared/_wba-fonts.scss.
+ * Rules and checks: README.md, "Design system".
+ */
+
+:root {
+  /* ------------------------------------------------------------------ */
+  /* 1. Palette                                                         */
+  /* ------------------------------------------------------------------ */
+  --wba-color-white: #FFFFFF;           /* = brand $color-white */
+  --wba-color-espresso: #1C0A00;        /* = brand $color-espresso */
+  --wba-color-saffron: #E8873A;         /* = brand $color-saffron */
+  --wba-color-deep-saffron: #6B3300;    /* = brand $color-deep-saffron */
+  --wba-color-dharma-teal: #0C4E68;     /* = brand $color-dharma-teal */
+  --wba-color-parchment: #FDF6EC;       /* = brand $color-parchment */
+  --wba-color-sand: #F0E4CC;            /* = brand $color-sand */
+  --wba-color-dusk: #E0D0B0;            /* = brand $color-dusk */
+  --wba-color-bark: #C4A882;            /* = brand $color-bark */
+  --wba-color-clay: #8B6A50;            /* = brand $color-clay */
+  --wba-color-deep-brown: #5A2D0C;      /* = brand $color-deep-brown */
+  --wba-color-stone: #A08D78;           /* = brand $color-stone */
+  --wba-color-terracotta: #8A5A3A;      /* = brand $color-terracotta */
+  --wba-color-terracotta-light: #C08A60;/* = brand $color-terracotta-light */
+  --wba-color-terracotta-dark: #7A3F1E; /* = brand $color-terracotta-dark */
+  --wba-color-blush: #FBEFE6;           /* = brand $color-blush */
+  --wba-color-linen: #FBF4E6;           /* = brand $color-linen */
+  --wba-color-umber: #3A2A1C;           /* theme: dark brown text in course content */
+
+  /* Certificate (theme) */
+  --wba-cert-brown: #623718;
+  --wba-cert-tan: #9C6D48;
+  --wba-cert-peach: #F0B484;
+  --wba-cert-gold: #DEAD2D;
+  --wba-cert-gold-dark: #8A5D00;
+  --wba-cert-page-bg: #F8F8F8;          /* page behind the certificate */
+  --wba-cert-divider: #DEDBDB;          /* line above the signatures */
+  --wba-cert-text-dark: #222222;        /* mobile app "certificate is ready" message */
+
+  /* Same colours as R, G, B, for rgba(): rgba(var(--wba-color-parchment-rgb), 0.85) */
+  --wba-color-white-rgb: 255, 255, 255;
+  --wba-color-espresso-rgb: 28, 10, 0;
+  --wba-color-saffron-rgb: 232, 135, 58;
+  --wba-color-deep-saffron-rgb: 107, 51, 0;
+  --wba-color-dharma-teal-rgb: 12, 78, 104;
+  --wba-color-parchment-rgb: 253, 246, 236;
+
+  /* ------------------------------------------------------------------ */
+  /* 2. Semantic colours                                                */
+  /* ------------------------------------------------------------------ */
+  --wba-primary: var(--wba-color-deep-saffron);   /* = brand $primary */
+  --wba-primary-hover: #8B4400;                   /* = brand $primary-hover */
+  --wba-primary-active: #4F2500;                  /* = brand $primary-active */
+  --wba-secondary: var(--wba-color-dharma-teal);  /* = brand $secondary */
+  --wba-secondary-active: #093C52;                /* = brand $secondary-active */
+  --wba-accent: var(--wba-color-saffron);         /* = brand $accent */
+  --wba-accent-hover: #C9712A;                    /* = brand $accent-hover */
+  --wba-accent-active: #B05E1A;                   /* = brand $accent-active */
+  --wba-text-color: var(--wba-color-espresso);    /* = brand $text-color */
+  --wba-text-color-primary: var(--wba-color-deep-brown); /* = brand $text-color-primary */
+  --wba-text-color-muted: var(--wba-color-clay);  /* = brand $text-color-muted */
+  --wba-link-color: var(--wba-color-dharma-teal); /* = brand $link-color */
+  --wba-border-color: var(--wba-color-dusk);      /* = brand $border-color */
+
+  /* Status (problem results, notices) */
+  /* Success and error follow the Learning MFE's result badges
+     (brand-openedx _learning.scss): border and text in one colour, tinted background. */
+  --wba-success-bg: #E8F5EC;            /* = brand $success-bg */
+  --wba-success-text: #1A5C2A;          /* = brand $success-text: text, borders, icons */
+  --wba-error-bg: #FDEAEA;              /* = brand $error-bg */
+  --wba-color-danger: #B3261E;          /* = brand $color-danger */
+  --wba-color-danger-dark: #8C1D18;     /* = brand $color-danger-dark */
+  --wba-info-bg: #E3F1F7;               /* = brand $info-bg */
+  --wba-info-bg-light: #F1F7FA;         /* theme */
+  --wba-info-border: #B8D3DE;           /* theme */
+  --wba-warning-bg: #FEF3E2;            /* = brand $warning-bg */
+  --wba-warning-text: #5C3000;          /* = brand $warning-text */
+  --wba-warning-border: #E3B341;        /* theme */
+  --wba-warning-icon: #D99A0B;          /* theme */
+
+  /* ------------------------------------------------------------------ */
+  /* 3. Typography                                                      */
+  /* ------------------------------------------------------------------ */
+  /* = brand $font-family-brand-ui */
+  --wba-font-family-brand-ui: "DM Sans", "Noto Serif Tibetan", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* theme: course-authored text (brand's has no DM Sans for Latin text) */
+  --wba-font-family-course-content: "Jomolhari", "DM Sans", "Noto Serif Tibetan", "Segoe UI", Roboto, sans-serif;
+  /* theme: certificate headings (brand's has no Jomolhari) */
+  --wba-font-family-brand-display: "Cormorant Garamond", "Noto Serif Tibetan", "Jomolhari", Georgia, serif;
+
+  /* Tibetan rule: fixed interface text in Noto Serif Tibetan (the lists above),
+     user-entered text (names, course titles, course content) in Jomolhari.
+     Jomolhari and Noto only cover the Tibetan range, so the order between them
+     changes Tibetan text only; English keeps DM Sans / Cormorant.
+     User-entered text in DM Sans: use --wba-font-family-course-content.
+     theme: user-entered text in the Cormorant heading style (certificate name, course title) */
+  --wba-font-family-brand-display-content: "Cormorant Garamond", "Jomolhari", "Noto Serif Tibetan", Georgia, serif;
+
+  --wba-font-size-label: 12px;          /* = brand $font-size-label */
+  --wba-font-size-caption: 14px;        /* = brand $font-size-caption */
+  --wba-font-size-body-sm: 16px;        /* theme: between caption and body */
+  --wba-font-size-body: 18px;           /* = brand $font-size-body */
+  --wba-font-size-h4: 18px;             /* = brand $font-size-h4 */
+  --wba-font-size-h4-lg: 20px;          /* theme: between h4 and h3 */
+  --wba-font-size-h3: 24px;             /* = brand $font-size-h3 */
+  --wba-font-size-h2-sm: 32px;          /* theme: between h3 and h2 */
+  --wba-font-size-h1: 48px;             /* = brand $font-size-h1 */
+
+  --wba-font-weight-body: 400;          /* = brand $font-weight-body */
+  --wba-font-weight-medium: 500;        /* = brand $font-weight-medium */
+  --wba-font-weight-semibold: 600;      /* = brand $font-weight-semibold */
+  --wba-font-weight-bold: 700;          /* = brand $font-weight-bold */
+
+  /* Use only where the role matches (a label, a caption…), not for any 1.4. */
+  --wba-line-height-label: 1.4;         /* = brand $line-height-label */
+  --wba-line-height-caption: 1.55;      /* = brand $line-height-caption */
+  --wba-line-height-h4: 1.35;           /* = brand $line-height-h4 */
+  --wba-line-height-h3: 1.28;           /* = brand $line-height-h3 */
+  --wba-line-height-body: 1.7;          /* = brand $line-height-body */
+
+  /* ------------------------------------------------------------------ */
+  /* 4. Spacing: brand 4px scale (spacing-N = N × 4px)                  */
+  /* ------------------------------------------------------------------ */
+  --wba-spacing-1: 4px;                 /* = brand */
+  --wba-spacing-2: 8px;                 /* = brand */
+  --wba-spacing-3: 12px;                /* = brand */
+  --wba-spacing-4: 16px;                /* = brand */
+  --wba-spacing-5: 20px;                /* theme: fits the brand scale */
+  --wba-spacing-6: 24px;                /* = brand */
+  --wba-spacing-7: 28px;                /* theme: fits the brand scale */
+  --wba-spacing-8: 32px;                /* = brand */
+  --wba-spacing-9: 36px;                /* theme: fits the brand scale */
+  --wba-spacing-10: 40px;               /* theme: fits the brand scale */
+  --wba-spacing-12: 48px;               /* = brand */
+  --wba-spacing-15: 60px;               /* theme: fits the brand scale */
+  --wba-spacing-16: 64px;               /* = brand */
+  --wba-spacing-20: 80px;               /* theme: fits the brand scale */
+
+  /* ------------------------------------------------------------------ */
+  /* 5. Radius                                                          */
+  /* ------------------------------------------------------------------ */
+  --wba-border-radius-sm: 4px;          /* = brand */
+  --wba-border-radius-md: 8px;          /* = brand */
+  --wba-border-radius-lg: 12px;         /* = brand */
+  --wba-border-radius-xl: 16px;         /* = brand */
+  --wba-border-radius-xxl: 20px;        /* theme: fits the brand scale */
+  --wba-border-radius-full: 9999px;     /* = brand: pills */
+  --wba-border-radius-circle: 50%;      /* theme: round avatars, icons */
+
+  /* ------------------------------------------------------------------ */
+  /* 6. Motion                                                          */
+  /* ------------------------------------------------------------------ */
+  --wba-interaction-transition: 150ms ease-out; /* = brand $interaction-transition */
+}

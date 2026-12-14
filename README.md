@@ -154,6 +154,105 @@ Command for setting theme as sherab.org:
 
 * tutor local do settheme sherab-theme/(your cloned folder name)
 
+Design system (shared LMS and Studio styling):
+----------------------------------------------
+
+The Django pages of LMS and Studio share one set of design tokens: colours,
+fonts, font sizes, weights, spacing, radius, transitions. It is the Django-page
+counterpart of brand-openedx's paragon/_variables.scss, which every MFE is
+built on: names and values follow that file wherever the theme value plays the
+same role.
+
+Files (edit only these two; they are plain CSS with a .scss extension):
+
+* shared/_wba-design-system.scss: the tokens, as CSS variables (--wba-*).
+
+* shared/_wba-fonts.scss: @font-face for DM Sans, Noto Serif Tibetan, Jomolhari.
+
+How they reach the pages:
+Each server only serves its own theme folder (LMS: lms/static, Studio:
+cms/static; see edx-platform openedx/core/djangoapps/theming/helpers_dirs.py),
+so shared/ itself is never served. The theme's Sass build copies the shared
+files into both sides through four one-line entry files:
+lms/static/sass/wba-design-system.scss, lms/static/sass/wba-fonts.scss,
+cms/static/sass/wba-design-system.scss, cms/static/sass/wba-fonts.scss.
+The results, lms/static/css/wba-*.css and cms/static/css/wba-*.css, are
+generated and not committed (see .gitignore). The build runs in
+"tutor images build openedx" (Dockerfile: npm run compile-sass) and, in dev,
+in the watchthemes service.
+
+Dev: the watcher doesn't watch shared/. After editing a shared file, re-save
+one of the entry files, or run: tutor dev restart watchthemes
+
+Where they are linked (always as css/wba-*.css through static.url):
+
+* lms/templates/main.html: fonts + tokens, before the other custom_css files.
+  Covers almost every LMS page, including the Learning MFE unit iframe.
+
+* lms/templates/footer.html: fonts + tokens again, for main_django.html pages
+  (wiki, logout, OAuth authorize).
+
+* lms/templates/certificates/_accomplishment-rendering.html: tokens only
+  (certificate.css declares its own size-adjusted fonts).
+
+* cms/templates/base.html and cms/templates/container_chromeless.html:
+  fonts + tokens, from Studio's own static/css.
+
+Using a token in any theme CSS file:
+
+* color: var(--wba-color-saffron);
+
+* background: rgba(var(--wba-color-parchment-rgb), 0.85);   (colour with opacity)
+
+Rules for adding or changing a token:
+
+* Same value and role as a brand-openedx variable: use the brand name and value.
+
+* A colour close to a brand colour: use the brand value.
+
+* Spacing or radius that fits the brand scale (4px steps): add the step,
+  e.g. --wba-spacing-5: 20px.
+
+* No brand equivalent: a theme token, marked "theme" in the file.
+
+* One-off layout numbers (1px borders, widths) stay as plain values.
+
+Why the font files exist twice (lms/static/fonts, cms/static/fonts):
+Browsers only load a font from another domain if the server sends an
+Access-Control-Allow-Origin header. LMS and Studio are different domains, and
+Tutor serves static files (uWSGI static-map, tutor/templates/.../uwsgi.ini)
+without that header, so each side serves its own copy of the font files.
+To keep only the LMS copy, a Tutor plugin can add the header for font files
+under /static/ on the LMS through the "caddyfile-lms" patch; Studio would then
+load the fonts from the LMS and cms/static/fonts could go. This works where
+Caddy serves the site; behind another proxy, add the header there.
+
+Checking after a change (DevTools, with Network > Disable cache on):
+
+* The build ran: tutor dev logs -f watchthemes shows the compile without
+  errors, and lms/static/css/ and cms/static/css/ hold wba-design-system.css
+  and wba-fonts.css with the full content.
+
+* The files open: <LMS>/static/Sherab-theme/css/wba-design-system.css,
+  <LMS>/static/Sherab-theme/css/wba-fonts.css,
+  <Studio>/static/studio/Sherab-theme/css/wba-design-system.css,
+  <Studio>/static/studio/Sherab-theme/css/wba-fonts.css.
+
+* The tokens are on the page: in the Console,
+  getComputedStyle(document.documentElement).getPropertyValue('--wba-color-saffron')
+  returns #E8873A. For the Studio unit iframe, pick the iframe in the
+  Console's context dropdown first.
+
+* Network, filter "wba-": both files load (200) on LMS pages, a Learning unit,
+  the instructor dashboard, a certificate (tokens only), Studio pages and an
+  authoring unit.
+
+* Network, filter "font": fonts come from each side's own domain, with no
+  CORS errors in the Console.
+
+* Inspecting an element shows var(--wba-...) in Styles and the real value in
+  Computed.
+
 Additional Resources:
 ---------------------
 

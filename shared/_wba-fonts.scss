@@ -1,0 +1,43 @@
+/*
+ * WeBuddhist Academy fonts for the Django pages.
+ *
+ * One source for both sides, built like shared/_wba-design-system.scss into
+ * lms/static/css/wba-fonts.css and cms/static/css/wba-fonts.css.
+ * The url("../fonts/...") paths resolve from static/css/ to each side's own
+ * static/fonts/. Both sides keep a copy of the font files (lms/static/fonts,
+ * cms/static/fonts) because browsers block fonts loaded from another domain,
+ * and LMS/Studio static files are served without the header that would allow
+ * it. README.md, "Design system", describes how to get down to one copy.
+ *
+ * Not here on purpose:
+ *   - Cormorant Garamond and the size-adjusted Tibetan fonts of the
+ *     certificate: certificate.css declares its own.
+ *   - "Jomolhari 20px": course_about.css declares its own.
+ */
+
+/* DM Sans: interface and reading text */
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/DM_Sans/DMSans-Variable.woff2") format("woff2-variations");
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Noto Serif Tibetan: Tibetan interface text, Tibetan range only */
+@font-face {
+  font-family: "Noto Serif Tibetan";
+  src: url("../fonts/sherab_tibetan_fonts/Noto_Serif_Tibetan/NotoSerifTibetan-VariableFont_wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0F00-0FFF;
+}
+
+/* Jomolhari: Tibetan course-authored text, Tibetan range only */
+@font-face {
+  font-family: "Jomolhari";
+  src: url("../fonts/sherab_tibetan_fonts/Jomolhari/Jomolhari-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-display: swap;
+  unicode-range: U+0F00-0FFF;
+}

@@ -80,6 +80,11 @@ from openedx.core.release import RELEASE_LINE
       <%static:css group='${self.attr.main_css}'/>
     % endif
 
+    ## Sherab-theme design system: fonts + shared tokens (--wba-*), built from
+    ## shared/ into Studio's own static/css (see README, "Design system").
+    <link href="${static.url('css/wba-fonts.css')}" rel="stylesheet">
+    <link href="${static.url('css/wba-design-system.css')}" rel="stylesheet">
+
     <%include file="widgets/segment-io.html" />
 
     <%block name="header_extras"></%block>

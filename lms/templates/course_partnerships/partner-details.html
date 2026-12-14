@@ -7,6 +7,7 @@
     from django.utils.translation import gettext as _
     from openedx.core.djangolib.markup import clean_dangerous_html, HTML, Text
     from openedx.core.djangoapps.content.course_overviews.models import CourseOverview
+    from xmodule.course_block import CATALOG_VISIBILITY_CATALOG_AND_ABOUT
     from django.conf import settings
 %>
 <%block name="pagetitle">${partner.name}</%block>
@@ -80,7 +81,9 @@
                 % for category in categories:
                     <%
                         courses = CourseOverview.objects.filter(
-                            enhancedcourse__category=category, enhancedcourse__partner=partner
+                            enhancedcourse__category=category, enhancedcourse__partner=partner,
+                            catalog_visibility=CATALOG_VISIBILITY_CATALOG_AND_ABOUT,
+                            visible_to_staff_only=False,
                         ).order_by("enhancedcourse__display_order", "display_name", "id")
                     %>
                     <div class="category-inner">

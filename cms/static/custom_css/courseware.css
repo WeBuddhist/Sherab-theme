@@ -764,26 +764,413 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Invisible bridge under the pop-up menus of the control bar: transcript language, speed and the
+   volume slider. Each pop-up floats a little above its button and the player closes it the moment
+   the pointer leaves the button's area; the gap sits over the YouTube frame, which takes the
+   pointer. The bridge belongs to the pop-up, so moving up to it never leaves that area. It only
+   exists while the pop-up is open. */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .video-wrapper .video-controls .secondary-controls .lang .langs-list::after,
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .video-wrapper .video-controls .secondary-controls .speeds .video-speeds::after,
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .video-wrapper .video-controls .secondary-controls .volume .volume-slider-container::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 16px;
+}
+
 /* Transcript panel beside or under the video. */
+/* The player jumps the list one line at a time (jQuery scrollTo with no duration); smooth
+   scrolling turns each jump into a short glide so the highlighted line doesn't snap. */
 .view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles {
+  overflow-x: hidden;
   background: var(--wba-color-white);
+  scroll-behavior: smooth;
 }
 
-.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .subtitles-menu li {
-  color: var(--wba-color-deep-brown);
+@media (prefers-reduced-motion: reduce) {
+  .view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles {
+    scroll-behavior: auto;
+  }
 }
 
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .subtitles-menu {
+  /* Lets the start/end rows below adapt to the panel's width (container queries). */
+  container-type: inline-size;
+  padding: 0 var(--wba-spacing-2);
+}
+
+/* One transcript line. The background sits on the li and the padding on its span: the player
+   centres the playing line using the li's height without its own padding, so this keeps it centred. */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .subtitles-menu li:not(.spacing) {
+  margin: 0 0 var(--wba-spacing-1);
+  border-radius: var(--wba-border-radius-md);
+  color: var(--wba-color-clay);
+  font-weight: var(--wba-font-weight-body);
+  text-decoration: none;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .subtitles-menu li:not(.spacing) span {
+  padding: var(--wba-spacing-2) var(--wba-spacing-3);
+  cursor: pointer;
+}
+
+/* The line being spoken: a sand block, dark text, same weight as the rest so nothing rewraps. */
 .view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .subtitles-menu li.current {
+  background-color: var(--wba-color-sand);
   color: var(--wba-color-espresso);
-  font-weight: var(--wba-font-weight-semibold);
+  font-weight: var(--wba-font-weight-body);
 }
 
-.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .subtitles-menu li:hover {
-  color: var(--wba-color-deep-saffron);
+/* Hover: the same block, lighter, so the playing line stays the strongest. */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .subtitles-menu li:not(.spacing):not(.current):hover {
+  background-color: var(--wba-color-linen);
+  color: var(--wba-color-umber);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .subtitles-menu li:hover,
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .subtitles-menu li:focus {
+  text-decoration: none;
+}
+
+/* Keyboard focus (the player adds .focused only when a line is reached by Tab). */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .subtitles-menu li.focused {
+  outline: 2px solid var(--wba-color-saffron);
+  outline-offset: -2px;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .subtitles-menu li span:focus {
+  outline: none;
+}
+
+/* Space above the first line. The player sets it inline to half the panel, so that line 1 can sit
+   in the middle; this halves it. !important is needed to win over the inline height. */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .subtitles-menu li.spacing:first-child {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 120px !important;
+}
+
+/* "Start of transcript. Skip to the end." (top) and "End of transcript. Skip to the start." (bottom),
+   drawn as a list header and footer: a small uppercase label on the left, lined up with the
+   transcript text, the action on the right, and a thin rule between them and the lines (under the
+   header, over the footer). Only the action is styled and clickable as a link.
+   The player builds each as ONE link with one sentence, which CSS can't split, so the link's own text
+   is hidden (it stays for screen readers, who hear the full sentence) and redrawn in two parts:
+   ::before is the label, ::after the action. The words are English, written here; this assumes an
+   English-only learner interface. */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-start,
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-end {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: var(--wba-spacing-2) var(--wba-spacing-3);
+  gap: var(--wba-spacing-2);
+  border: 0;
+  background: linear-gradient(var(--wba-color-dusk), var(--wba-color-dusk)) left bottom / 100% 1px no-repeat;
+  font-family: var(--wba-font-family-brand-ui);
+  font-size: 0;
+  line-height: 0;
+  text-decoration: none;
+  white-space: nowrap;
+  /* Only the action (::after) takes clicks; the label and rule are not part of the link. */
+  pointer-events: none;
+}
+
+/* The footer's rule sits above it, between the last line and the label. */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-end {
+  background-position: left top;
+}
+
+/* The header sticks to the top of the panel; the gap falls between it and line 1. */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .subtitles-menu li.spacing:first-child {
+  align-items: flex-start;}
+
+/* The label: small-caps caption, quiet. It never wraps or gets cut; both texts scale down together
+   in narrow panels instead. */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-start::before,
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-end::before {
+  flex: 0 0 auto;
+  color: var(--wba-color-clay);
+  /* Small caps: every letter as a capital at lower-case height. They come out smaller than real
+     capitals, so the size is larger to match. */
+  /* Shrinks with the panel's width (cqi = 1% of it) so label and button always fit side by
+     side on one line: 12px in a wide panel, down to 9px in a narrow one. */
+  font-size: clamp(9px, calc(4.7cqi - 3px), 12px);
+  font-weight: var(--wba-font-weight-semibold);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.04em;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-start::before {
+  content: "Start of transcript";
+  content: "Start of transcript" / "";
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-end::before {
+  content: "End of transcript";
+  content: "End of transcript" / "";
+}
+
+/* The action: a filled teal-soft pill on the right, the only clickable part. */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-start::after,
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-end::after {
+  flex: 0 0 auto;
+  margin-left: auto;
+  box-sizing: border-box;
+  min-width: 24px;
+  height: 24px;
+  padding: 4px 10px;
+  white-space: nowrap;
+  text-align: center;
+  border-radius: var(--wba-border-radius-full);
+  background: var(--wba-info-bg);
+  color: var(--wba-color-dharma-teal);
+  font-size: clamp(9px, calc(4.7cqi - 3px), 12px);
+  font-weight: var(--wba-font-weight-semibold);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.03em;
+  line-height: 16px;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background-color 120ms ease, transform 120ms ease;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-start::after {
+  content: "Skip to the end \2193";
+  content: "Skip to the end \2193" / "";
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-end::after {
+  content: "Skip to the start \2191";
+  content: "Skip to the start \2191" / "";
+}
+
+/* Narrow panel (e.g. transcript beside the video): tighten the row's and the button's sides so both
+   texts keep room. */
+@container (max-width: 260px) {
+  .view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-start,
+  .view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-end {
+    padding-right: var(--wba-spacing-1);
+    padding-left: var(--wba-spacing-1);
+  }
+
+  .view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-start::after,
+  .view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-end::after {
+    padding-right: 6px;
+    padding-left: 6px;
+  }
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-start:hover::after,
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-end:hover::after {
+  background: var(--wba-info-border);
+  color: var(--wba-secondary-active);
+  text-decoration: none;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-start:active::after,
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-end:active::after {
+  transform: translateY(1px);
+}
+
+/* No underline on the action, whatever the link's state (the platform underlines links on hover). */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-start:hover,
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-start:focus,
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-end:hover,
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-end:focus {
+  text-decoration: none !important;
+}
+
+/* Clicking focuses the whole link; the platform's focus outline would box the full row. Keyboard
+   focus rings only the action instead (below). */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-start:focus,
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-end:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-start:focus-visible::after,
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-end:focus-visible::after {
+  outline: 2px solid var(--wba-color-saffron);
+  outline-offset: 2px;
+}
+
+/* Footer: sticks to the bottom of the last gap, stretched across; the gap falls between the last
+   line and it. */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .subtitles-menu li.spacing:last-of-type .transcript-end {
+  top: auto;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: auto;
 }
 
 /* Downloads and transcript links below the video. */
 .view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads a,
 .view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .btn-link {
   color: var(--wba-color-dharma-teal);
+}
+
+/* Transcript downloads: one compact row as wide as the player, "Transcripts" on the left, the
+   file buttons on the right. The section under the video is a flex row that only shrink-wraps its
+   children, so both levels are told to grow. */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-video-bottom-section .wrapper-downloads {
+  flex: 1 1 auto;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .wrapper-download-transcripts {
+  flex: 1 1 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wba-spacing-2);
+  margin-top: var(--wba-spacing-3);
+  padding: var(--wba-spacing-2) var(--wba-spacing-2) var(--wba-spacing-2) var(--wba-spacing-4);
+  border: 1px solid var(--wba-color-dusk);
+  border-radius: var(--wba-border-radius-lg);
+  background: var(--wba-color-white);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .wrapper-download-transcripts .hd {
+  margin: 0;
+  color: var(--wba-color-espresso);
+  font-family: var(--wba-font-family-brand-ui) !important;
+  font-size: 15px;
+  font-weight: var(--wba-font-weight-semibold);
+  line-height: 20px;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .wrapper-download-transcripts .list-download-transcripts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wba-spacing-2);
+  margin: 0;
+  padding: 0;
+}
+
+/* Each file option is a pill. The icon sits outside the link in the template, so the li is the pill
+   and the link's ::after covers all of it: a click anywhere still lands on the link, which keeps the
+   player's format choice (it reads data-value from the clicked link) working. */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .wrapper-download-transcripts .list-download-transcripts .transcript-option {
+  position: relative;
+  gap: 6px;
+  min-height: 34px;
+  box-sizing: border-box;
+  padding: 0 14px 0 12px;
+  border: 1px solid var(--wba-color-dusk);
+  border-radius: var(--wba-border-radius-full);
+  background: var(--wba-color-white);
+  transition: background-color var(--wba-interaction-transition), border-color var(--wba-interaction-transition), transform var(--wba-interaction-transition);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .wrapper-download-transcripts .list-download-transcripts .transcript-option:hover {
+  border-color: var(--wba-color-bark);
+  background: var(--wba-color-linen);
+}
+
+/* Pressed: a step darker than hover and nudged down slightly, so a click (or a tap on a phone,
+   where there is no hover) visibly registers. */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .wrapper-download-transcripts .list-download-transcripts .transcript-option:active {
+  border-color: var(--wba-color-clay);
+  background: var(--wba-color-sand);
+  transform: translateY(1px);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .wrapper-download-transcripts .list-download-transcripts .transcript-option:active a.btn-link {
+  color: var(--wba-color-espresso);
+}
+
+/* Outline only when the button is reached with the keyboard, never after a mouse click or tap. */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .wrapper-download-transcripts .list-download-transcripts .transcript-option:has(a.btn-link:focus-visible) {
+  outline: 2px solid var(--wba-color-saffron);
+  outline-offset: 2px;
+}
+
+/* The template's Font Awesome icon draws blank here, so it is hidden and the link draws the
+   icon itself: an SVG used as a mask, painted in the link's text colour. */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .wrapper-download-transcripts .list-download-transcripts .transcript-option .icon {
+  display: none;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .wrapper-download-transcripts .list-download-transcripts .transcript-option a.btn-link::before {
+  content: "";
+  display: inline-block;
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  margin-right: 6px;
+  vertical-align: -2px;
+  background-color: var(--wba-color-deep-saffron);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11'/%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3Cpath d='M5 20h14'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11'/%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3Cpath d='M5 20h14'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .wrapper-download-transcripts .list-download-transcripts .transcript-option a.btn-link {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--wba-color-deep-brown);
+  font-family: var(--wba-font-family-brand-ui);
+  font-size: 13px !important;
+  font-weight: var(--wba-font-weight-medium);
+  line-height: 18px;
+  text-decoration: none;
+  text-transform: none;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .wrapper-download-transcripts .list-download-transcripts .transcript-option a.btn-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .wrapper-download-transcripts .list-download-transcripts .transcript-option:hover a.btn-link {
+  color: var(--wba-color-espresso);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .wrapper-download-transcripts .list-download-transcripts .transcript-option a.btn-link:focus {
+  outline: none;
+}
+
+/* The LMS forces an underline on .btn-link hover and focus with !important (and phones keep the
+   hover state after a tap), so it is taken off here with a more specific !important. */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .wrapper-download-transcripts .list-download-transcripts .transcript-option a.btn-link,
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .wrapper-download-transcripts .list-download-transcripts .transcript-option a.btn-link:hover,
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .wrapper-download-transcripts .list-download-transcripts .transcript-option a.btn-link:focus,
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .wrapper-download-transcripts .list-download-transcripts .transcript-option a.btn-link:active {
+  text-decoration: none !important;
+}
+
+/* Phones (425px and narrower): "Transcripts" on its own line, then the two buttons stacked at
+   full width with matching padding, so the row lines up with the video above. */
+@media (max-width: 425px) {
+  .view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .wrapper-download-transcripts {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--wba-spacing-3);
+    padding: var(--wba-spacing-3);
+  }
+
+  .view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .wrapper-download-transcripts .list-download-transcripts {
+    flex-direction: column;
+    gap: var(--wba-spacing-2);
+  }
+
+  .view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .wrapper-download-transcripts .list-download-transcripts .transcript-option {
+    width: 100%;
+    min-height: 40px;
+    justify-content: center;
+    padding: 0 var(--wba-spacing-4);
+  }
 }

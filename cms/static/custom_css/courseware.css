@@ -36,8 +36,34 @@
    (built from shared/_wba-fonts.scss, fonts from cms/static/fonts), which
    container_chromeless.html loads before this file. */
 
+/* Tibetan inside components is drawn 2px larger than the text around it:
+   16px * 112.5% = 18px. size-adjust is a ratio, so the gain follows the text
+   size (about 1.5px at 12px, 3px at 26px). These fonts hold only the Tibetan
+   range, so English keeps its size. To change the Tibetan size, edit both
+   size-adjust values, here and in the LMS copy. */
+@font-face {
+  font-family: "Jomolhari Component";
+  src: url("../fonts/sherab_tibetan_fonts/Jomolhari/Jomolhari-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-display: swap;
+  unicode-range: U+0F00-0FFF;
+  size-adjust: 112.5%;
+}
+
+@font-face {
+  font-family: "Noto Serif Tibetan Component";
+  src: url("../fonts/sherab_tibetan_fonts/Noto_Serif_Tibetan/NotoSerifTibetan-VariableFont_wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0F00-0FFF;
+  size-adjust: 112.5%;
+}
+
 /* The page body stays as Studio draws it; only component content changes. */
 .view-container .xblock-render {
+  /* The shared font tokens, with the larger Tibetan fonts above. */
+  --wba-font-family-brand-ui: "DM Sans", "Noto Serif Tibetan Component", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --wba-font-family-course-content: "Jomolhari Component", "DM Sans", "Noto Serif Tibetan Component", "Segoe UI", Roboto, sans-serif;
   color: var(--wba-color-espresso);
   font-family: var(--wba-font-family-brand-ui);
 }
@@ -49,6 +75,45 @@
 .view-container .xblock-render .xblock div:not([class*="icon"]):not(.fa),
 .view-container .xblock-render .xblock span:not([class*="icon"]):not(.fa):not([class*="fa-"]) {
   font-family: var(--wba-font-family-course-content) !important;
+}
+
+/* Studio's own controls around each component (header, Edit, menus, Add
+   component). Studio sets them in Open Sans, which has no Tibetan, so Tibetan
+   fell back to a system font. Open Sans stays first, so English is unchanged;
+   Tibetan uses Noto Serif Tibetan, as for interface text. */
+body.view-container,
+body.view-container :is(button, input, select, textarea) {
+  font-family: "Open Sans", "Noto Serif Tibetan", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* Jomolhari for the component name in its header, its Tibetan drawn 170% of
+   the text size: about 37px at Studio's 22px, clearly above the largest
+   standard Tibetan in the content (28px h1 drawn at 112.5%, 31.5px).
+   English keeps 22px. */
+@font-face {
+  font-family: "Jomolhari Component Name";
+  src: url("../fonts/sherab_tibetan_fonts/Jomolhari/Jomolhari-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-display: swap;
+  unicode-range: U+0F00-0FFF;
+  size-adjust: 170%;
+}
+
+.view-container .wrapper-xblock .xblock-header .xblock-display-name {
+  font-family: "Open Sans", "Jomolhari Component Name", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* Studio keeps the name on one 28px line and hides the rest, which cut off
+   the top and bottom of stacked Tibetan letters and the end of long names.
+   The name now wraps, with a line tall enough for Tibetan. */
+.view-container .wrapper .wrapper-xblock .xblock-header-primary .header-details .xblock-display-title {
+  overflow: visible;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.view-container .wrapper .wrapper-xblock .xblock-header-primary .header-details .xblock-display-name {
+  line-height: 2.1;
 }
 
 .view-container .xblock-render .xblock a {
@@ -650,6 +715,12 @@
   color: var(--wba-color-espresso);
   font-weight: var(--wba-font-weight-semibold);
   line-height: 1.35;
+}
+
+/* Keep headings below the unit title above the iframe (34px, 30px on phones:
+   .unit-title-container h3 in brand-openedx paragon/_learning.scss). */
+.view-container .xblock-render .xmodule_display.xmodule_HtmlBlock h1 {
+  font-size: 28px;
 }
 
 .view-container .xblock-render .xmodule_display.xmodule_HtmlBlock h2 {

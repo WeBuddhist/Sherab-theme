@@ -179,10 +179,25 @@ cms/static/sass/wba-design-system.scss, cms/static/sass/wba-fonts.scss.
 The results, lms/static/css/wba-*.css and cms/static/css/wba-*.css, are
 generated and not committed (see .gitignore). The build runs in
 "tutor images build openedx" (Dockerfile: npm run compile-sass) and, in dev,
-in the watchthemes service.
+in the watchthemes service, but only when an entry file changes (see below).
 
-Dev: the watcher doesn't watch shared/. After editing a shared file, re-save
-one of the entry files, or run: tutor dev restart watchthemes
+Dev, first run (after cloning, or after pulling a change to shared/):
+the watchthemes service only compiles when it sees an .scss file change; it
+does not compile on start, and a git pull on macOS often doesn't reach it
+through the Docker mount. Until the theme is compiled once, the wba-*.css files
+don't exist, the pages get a 404 for them, and every var(--wba-...) is empty.
+Compile once, with the dev stack running:
+
+* docker exec -w /openedx/edx-platform tutor_dev-watchthemes-1 npm run compile-sass-dev -- -T /openedx/themes -t Sherab-theme --skip-default
+
+(Use the theme's folder name after -t if yours differs.) "tutor dev restart
+watchthemes" is not enough: it restarts the watcher, which still waits for a
+change. This compile also writes the theme's copies of the platform CSS
+(lms/static/css/, cms/static/css/studio-main-v1*.css, ...); .gitignore keeps
+them out of git, since the image build regenerates them.
+
+Dev, editing: the watcher doesn't watch shared/. After editing a shared file,
+re-save one of the entry files, or run the compile command above.
 
 Where they are linked (always as css/wba-*.css through static.url):
 

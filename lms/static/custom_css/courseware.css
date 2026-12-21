@@ -28,7 +28,33 @@
 /* DM Sans, Noto Serif Tibetan and Jomolhari are declared in css/wba-fonts.css
    (built from shared/_wba-fonts.scss), which main.html loads before this file. */
 
+/* Tibetan inside components is drawn 2px larger than the text around it:
+   16px * 112.5% = 18px. size-adjust is a ratio, so the gain follows the text
+   size (about 1.5px at 12px, 3px at 26px). These fonts hold only the Tibetan
+   range, so English keeps its size. To change the Tibetan size, edit both
+   size-adjust values, here and in the Studio copy. */
+@font-face {
+  font-family: "Jomolhari Component";
+  src: url("../fonts/sherab_tibetan_fonts/Jomolhari/Jomolhari-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-display: swap;
+  unicode-range: U+0F00-0FFF;
+  size-adjust: 112.5%;
+}
+
+@font-face {
+  font-family: "Noto Serif Tibetan Component";
+  src: url("../fonts/sherab_tibetan_fonts/Noto_Serif_Tibetan/NotoSerifTibetan-VariableFont_wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0F00-0FFF;
+  size-adjust: 112.5%;
+}
+
 body.view-in-course {
+  /* The shared font tokens, with the larger Tibetan fonts above. */
+  --wba-font-family-brand-ui: "DM Sans", "Noto Serif Tibetan Component", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --wba-font-family-course-content: "Jomolhari Component", "DM Sans", "Noto Serif Tibetan Component", "Segoe UI", Roboto, sans-serif;
   background: var(--wba-color-white);
   color: var(--wba-color-espresso);
   font-family: var(--wba-font-family-brand-ui);
@@ -42,6 +68,18 @@ body.view-in-course {
 .view-in-course .xblock div:not([class*="icon"]):not(.fa),
 .view-in-course .xblock span:not([class*="icon"]):not(.fa):not([class*="fa-"]) {
   font-family: var(--wba-font-family-course-content) !important;
+}
+
+/* With a Tibetan interface, style.css's :lang(bo) rule sets the normal-size
+   Noto Serif Tibetan on every element. Inline text takes its paragraph's font
+   again, and form fields and buttons get the larger one. :where() keeps these
+   weak, so the component rules below still win. */
+.view-in-course .xblock :where(a, strong, b, em, u, s, small, mark, sub, sup, cite, q, del, ins, font, figcaption, caption):where(:lang(bo)):where(:not([class*="icon"], [class*="fa-"], .fa)) {
+  font-family: inherit;
+}
+
+.view-in-course .xblock :where(button, input, textarea, select):where(:lang(bo)):where(:not([class*="icon"], [class*="fa-"], .fa)) {
+  font-family: "Noto Serif Tibetan Component", "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 .view-in-course .xblock a {
@@ -643,6 +681,12 @@ body.view-in-course {
   line-height: 1.35;
 }
 
+/* Keep headings below the unit title above the iframe (34px, 30px on phones:
+   .unit-title-container h3 in brand-openedx paragon/_learning.scss). */
+.view-in-course .xmodule_display.xmodule_HtmlBlock h1 {
+  font-size: 28px;
+}
+
 .view-in-course .xmodule_display.xmodule_HtmlBlock h2 {
   font-size: 26px;
 }
@@ -1173,5 +1217,5 @@ a.instructor-info-action,
 .staff-debug *,
 .xblock-student_view .submission-history,
 .xblock-student_view .submission-history * {
-  font-family: "Noto Serif Tibetan", "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+  font-family: "Noto Serif Tibetan Component", "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
 }

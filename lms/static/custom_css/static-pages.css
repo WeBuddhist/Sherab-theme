@@ -1,0 +1,138 @@
+/* Shared styling for the About Us, Contact Us and Privacy Policy pages.
+   Colours, fonts and spacing are the --wba-* tokens (README, "Design system").
+   Selectors start with #static-pages-content to win over its rules in style.css. */
+
+/* Heading font: wba-fonts.css doesn't declare it (certificate.css has its own). */
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../fonts/Cormorant_Garamond/CormorantGaramond-Variable.woff2") format("woff2-variations");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* footer.css makes the wrapper a flex item, which shrinks to its content.
+   Fill the row, so all three pages use the full width. */
+.window-wrap > .content-wrapper {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+#static-pages-content.static-page {
+  max-width: calc(1040px + 2 * var(--wba-spacing-6));
+  min-width: 0;
+  margin-inline: auto;
+  padding: var(--wba-spacing-8) var(--wba-spacing-6) var(--wba-spacing-16);
+  color: var(--wba-text-color);
+  font-family: var(--wba-font-family-brand-ui);
+}
+
+/* Opening: title with a brush stroke, at the same place on all three pages */
+#static-pages-content .static-page-header {
+  max-width: 680px;
+  margin: 0 auto var(--wba-spacing-8);
+  padding-top: var(--wba-spacing-12);
+}
+
+#static-pages-content.static-page h1 {
+  margin: 0;
+  color: var(--wba-text-color);
+  font-family: var(--wba-font-family-brand-display);
+  font-size: var(--wba-font-size-h1);
+  font-weight: var(--wba-font-weight-semibold);
+  line-height: var(--wba-line-height-h3);
+  letter-spacing: normal;
+  text-align: start;
+  text-transform: none;
+  text-wrap: balance;
+}
+
+#static-pages-content.static-page h1::after {
+  content: "";
+  display: block;
+  width: 132px;
+  height: 14px;
+  margin-top: var(--wba-spacing-3);
+  background-color: var(--wba-accent);
+  -webkit-mask: var(--brush) no-repeat center / contain;
+  mask: var(--brush) no-repeat center / contain;
+  --brush: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 14'%3E%3Cpath d='M1 8.6C14 5.2 31 3.9 49 3.4 74 2.6 101 2.2 130 4.1c1.6.2 1.4 1.5-.2 1.6-19 .4-37 1.1-55 2.5C54 9.7 33 11 9 12.6 4 12.9-1 10.4 1 8.6Z'/%3E%3C/svg%3E");
+}
+
+/* Text */
+#static-pages-content .static-page-body {
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+#static-pages-content .static-page-body h2 {
+  margin: var(--wba-spacing-10) 0 var(--wba-spacing-4);
+  color: var(--wba-primary);
+  font-family: var(--wba-font-family-brand-display);
+  font-size: var(--wba-font-size-h2-sm);
+  font-weight: var(--wba-font-weight-semibold);
+  line-height: var(--wba-line-height-h3);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+#static-pages-content .static-page-body > h2:first-child {
+  margin-top: 0;
+}
+
+#static-pages-content .static-page-body p,
+#static-pages-content .static-page-body ul li {
+  color: var(--wba-text-color);
+  font-family: inherit;
+  font-size: var(--wba-font-size-body-sm);
+  line-height: var(--wba-line-height-body);
+}
+
+#static-pages-content .static-page-body p {
+  margin: 0 0 var(--wba-spacing-4);
+}
+
+#static-pages-content .static-page-body b {
+  color: var(--wba-text-color-primary);
+  font-weight: var(--wba-font-weight-semibold);
+}
+
+/* Links */
+#static-pages-content .static-page-body a {
+  color: var(--wba-link-color);
+  font-weight: var(--wba-font-weight-medium);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+  transition: color var(--wba-interaction-transition);
+}
+
+#static-pages-content .static-page-body a:hover {
+  color: var(--wba-secondary-active);
+}
+
+#static-pages-content .static-page-body a:focus-visible {
+  outline: 2px solid var(--wba-link-color);
+  outline-offset: 3px;
+  border-radius: var(--wba-border-radius-sm);
+}
+
+@media (max-width: 767px) {
+  #static-pages-content.static-page {
+    padding-top: var(--wba-spacing-4);
+    padding-bottom: var(--wba-spacing-10);
+  }
+
+  #static-pages-content .static-page-header {
+    padding-top: var(--wba-spacing-8);
+  }
+
+  #static-pages-content.static-page h1 {
+    font-size: var(--wba-font-size-h2-sm);
+  }
+
+  #static-pages-content .static-page-body h2 {
+    margin-top: var(--wba-spacing-8);
+    font-size: var(--wba-font-size-h3);
+  }
+}

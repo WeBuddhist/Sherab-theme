@@ -1,131 +1,232 @@
-/* About page styling */
-.about-container {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 40px 20px;
-    background-color: #fff;
-    border-radius: 8px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-    margin-top: 30px;
+/* About Us only. Fonts and shared rules are in static-pages.css.
+   Text uses the --wba-* type tokens, in the same roles as Contact and Privacy. */
+
+/* Full width, so the sand band can reach both edges. Columns set the text width. */
+.window-wrap > .content-wrapper {
+  padding-inline: 0;
 }
 
-.about-page h1 {
-    text-align: center;
-    margin-bottom: 30px;
-    color: #333;
-    font-size: 2.5em;
-    font-weight: 600;
-    position: relative;
-    padding-bottom: 15px;
+#static-pages-content.about-page {
+  width: 100%;
+  max-width: none;
+  padding: 0;
 }
 
-.about-page h1:after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 80px;
-    height: 3px;
-    background-color: #1C6E99;
-    border-radius: 3px;
+#static-pages-content.about-page .about-column {
+  width: min(680px, 100% - 2 * var(--wba-spacing-6));
+  margin-inline: auto;
 }
 
-.about-page h2 {
-    color: #1C6E99;
-    font-size: 1.6em;
-    margin-top: 30px;
-    margin-bottom: 20px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid #eee;
+/* Text */
+#static-pages-content.about-page h2 {
+  margin: 0;
+  font-family: var(--wba-font-family-brand-display);
+  font-weight: var(--wba-font-weight-semibold);
+  line-height: var(--wba-line-height-h3);
+  letter-spacing: normal;
+  text-align: start;
+  text-transform: none;
+  text-wrap: balance;
 }
 
-.about-page p {
-    margin-bottom: 20px;
-    line-height: 1.7;
-    color: #444;
-    font-size: 1.05em;
+#static-pages-content.about-page h2 {
+  color: var(--wba-primary);
+  font-size: var(--wba-font-size-h2-sm);
 }
 
-.about-page ul {
-    margin-bottom: 25px;
-    padding-left: 25px;
+#static-pages-content.about-page p {
+  max-width: 640px;
+  margin: var(--wba-spacing-4) 0 0;
+  color: var(--wba-text-color);
+  font-family: inherit;
+  font-size: var(--wba-font-size-body);
+  line-height: var(--wba-line-height-body);
+  text-wrap: pretty;
 }
 
-.about-page li {
-    margin-bottom: 15px;
-    line-height: 1.6;
-    color: #444;
+/* Opening */
+#static-pages-content.about-page .about-intro {
+  padding-top: var(--wba-spacing-20);
 }
 
-.about-page b, 
-.about-page strong {
-    color: #333;
-    font-weight: 600;
+#static-pages-content.about-page .about-intro h2 {
+  margin-top: var(--wba-spacing-7);
+  color: var(--wba-text-color-primary);
 }
 
-.about-page .mission {
-    background-color: #f8f9fa;
-    border-left: 4px solid #1C6E99;
-    padding: 20px;
-    margin: 25px 0;
-    border-radius: 6px;
+#static-pages-content.about-page .about-intro p {
+  max-width: none;
+  margin-top: var(--wba-spacing-8);
+  font-size: var(--wba-font-size-h4-lg);
 }
 
-
-.about-page .benefits-section {
-    margin-top: 35px;
+/* Mission: a statement, in the heading font */
+#static-pages-content.about-page .about-mission {
+  padding-block: var(--wba-spacing-16);
 }
 
-.about-page .feature-item {
-    transition: transform 0.3s ease;
+#static-pages-content.about-page .about-mission p {
+  max-width: none;
+  color: var(--wba-text-color-primary);
+  font-family: var(--wba-font-family-brand-display);
+  font-size: var(--wba-font-size-h3);
+  font-weight: var(--wba-font-weight-semibold);
+  line-height: var(--wba-line-height-h3);
 }
 
-.about-page .feature-item:hover {
-    transform: translateX(5px);
+/* Photos */
+#static-pages-content.about-page .about-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  background-color: var(--wba-color-sand);
+  border-radius: var(--wba-border-radius-xl);
+  object-fit: cover;
 }
 
-.about-page a {
-    color: #1C6E99;
-    text-decoration: none;
-    transition: color 0.2s;
+#static-pages-content.about-page .about-photo-wide {
+  width: min(1040px, 100% - 2 * var(--wba-spacing-6));
+  margin-inline: auto;
+  aspect-ratio: 21 / 9;
+  object-position: 50% 62%;
 }
 
-.about-page a:hover {
-    color: #165779;
-    text-decoration: underline;
+#static-pages-content.about-page .about-pair {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: var(--wba-spacing-5);
+  align-items: start;
+  margin-top: var(--wba-spacing-15);
 }
 
-/* Responsive adjustments */
-@media (max-width: 768px) {
-    .about-container {
-        padding: 30px 15px;
-        margin-top: 20px;
-    }
-    
-    .about-page h1 {
-        font-size: 2em;
-    }
-    
-    .about-page h2 {
-        font-size: 1.4em;
-    }
+#static-pages-content.about-page .about-pair .about-photo:first-child {
+  aspect-ratio: 3 / 4;
+  object-position: 50% 45%;
 }
 
-@media (max-width: 480px) {
-    .about-container {
-        padding: 25px 12px;
-    }
-    
-    .about-page h1 {
-        font-size: 1.8em;
-    }
-    
-    .about-page h2 {
-        font-size: 1.3em;
-    }
-    
-    .about-page ul {
-        padding-left: 20px;
-    }
+#static-pages-content.about-page .about-pair .about-photo:last-child {
+  aspect-ratio: 1;
+  margin-top: var(--wba-spacing-16);
+  object-position: 58% 50%;
+}
+
+/* Benefits: open lists with thin lines */
+#static-pages-content.about-page .about-benefits {
+  padding-block: var(--wba-spacing-20);
+}
+
+#static-pages-content.about-page .about-band {
+  background-color: var(--wba-color-sand);
+}
+
+#static-pages-content.about-page .about-list {
+  margin: var(--wba-spacing-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+#static-pages-content.about-page .about-list li {
+  margin: 0;
+  padding: var(--wba-spacing-6) 0;
+  border-top: 1px solid var(--wba-border-color);
+  color: var(--wba-text-color);
+  font-family: inherit;
+  font-size: var(--wba-font-size-body-sm);
+  line-height: var(--wba-line-height-body);
+  text-wrap: pretty;
+}
+
+#static-pages-content.about-page .about-list li:last-child {
+  padding-bottom: 0;
+}
+
+#static-pages-content.about-page .about-band .about-list li {
+  border-color: var(--wba-color-bark);
+}
+
+#static-pages-content.about-page .about-list b {
+  display: block;
+  margin-bottom: var(--wba-spacing-1);
+  color: var(--wba-text-color-primary);
+  font-size: var(--wba-font-size-h4);
+  font-weight: var(--wba-font-weight-semibold);
+  line-height: var(--wba-line-height-h4);
+}
+
+/* Partners: as many columns as fit, for any number of logos */
+#static-pages-content.about-page .about-partners {
+  padding-block: var(--wba-spacing-20);
+}
+
+#static-pages-content.about-page .about-logos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  gap: var(--wba-spacing-8) var(--wba-spacing-6);
+  margin: var(--wba-spacing-12) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+#static-pages-content.about-page .about-logos li {
+  display: flex;
+  align-items: center;
+  height: 72px;
+  margin: 0;
+  padding: 0;
+}
+
+#static-pages-content.about-page .about-logos img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 104px;
+  max-height: 64px;
+}
+
+#static-pages-content.about-page .about-closing {
+  padding-bottom: var(--wba-spacing-20);
+}
+
+@media (max-width: 767px) {
+  #static-pages-content.about-page h2 {
+    font-size: var(--wba-font-size-h3);
+  }
+
+  #static-pages-content.about-page .about-intro {
+    padding-top: var(--wba-spacing-12);
+  }
+
+  #static-pages-content.about-page .about-mission {
+    padding-block: var(--wba-spacing-12);
+  }
+
+  #static-pages-content.about-page .about-mission p {
+    font-size: var(--wba-font-size-h4-lg);
+  }
+
+  #static-pages-content.about-page .about-photo-wide {
+    aspect-ratio: 4 / 3;
+  }
+
+  #static-pages-content.about-page .about-benefits,
+  #static-pages-content.about-page .about-partners {
+    padding-block: var(--wba-spacing-15);
+  }
+
+  #static-pages-content.about-page .about-logos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--wba-spacing-5);
+  }
+
+  #static-pages-content.about-page .about-logos li {
+    justify-content: center;
+  }
+
+  #static-pages-content.about-page .about-pair {
+    margin-top: var(--wba-spacing-10);
+  }
+
+  #static-pages-content.about-page .about-pair .about-photo:last-child {
+    margin-top: var(--wba-spacing-10);
+  }
 }

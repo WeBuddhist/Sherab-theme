@@ -1,135 +1,74 @@
-/* Privacy page styling */
-.privacy-container {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 40px 20px;
-    background-color: #fff;
-    border-radius: 8px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-    margin-top: 30px;
+/* Privacy Policy only. Shared styling is in static-pages.css. */
+
+/* Text, at the same sizes as About Us */
+#static-pages-content.privacy-page .static-page-body p {
+  max-width: 640px;
+  font-size: var(--wba-font-size-body);
+  text-wrap: pretty;
 }
 
-.privacy-page h1 {
-    text-align: center;
-    margin-bottom: 30px;
-    color: #333;
-    font-size: 2.5em;
-    font-weight: 600;
-    position: relative;
-    padding-bottom: 15px;
+#static-pages-content.privacy-page .static-page-body .effective-date {
+  margin-bottom: var(--wba-spacing-6);
+  font-size: var(--wba-font-size-body-sm);
 }
 
-.privacy-page h1:after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 80px;
-    height: 3px;
-    background-color: #1C6E99;
-    border-radius: 3px;
+/* Lining figures: the heading font's default "1" looks like a small capital I. */
+#static-pages-content.privacy-page .static-page-body h2 {
+  margin-top: var(--wba-spacing-16);
+  font-variant-numeric: lining-nums;
+  text-wrap: balance;
 }
 
-.privacy-page h2 {
-    color: #1C6E99;
-    font-size: 1.6em;
-    margin-top: 30px;
-    margin-bottom: 20px;
-    border-bottom: 1px solid #eee;
-    padding-bottom: 10px;
+/* Open lists with thin lines, like the benefits on About Us */
+#static-pages-content.privacy-page .static-page-body .privacy-list {
+  margin: var(--wba-spacing-6) 0 0;
+  padding: 0;
+  list-style: none;
 }
 
-.privacy-page h3 {
-    color: #333;
-    font-size: 1.3em;
-    margin-top: 25px;
-    margin-bottom: 15px;
+#static-pages-content.privacy-page .static-page-body .privacy-list li {
+  margin: 0;
+  padding: var(--wba-spacing-6) 0;
+  border-top: 1px solid var(--wba-border-color);
+  text-wrap: pretty;
 }
 
-.privacy-page p {
-    margin-bottom: 20px;
-    line-height: 1.7;
-    color: #444;
+#static-pages-content.privacy-page .static-page-body .privacy-list li:last-child {
+  padding-bottom: 0;
 }
 
-.privacy-page ul, 
-.privacy-page ol {
-    margin-bottom: 25px;
-    padding-left: 25px;
+#static-pages-content.privacy-page .static-page-body .privacy-list b {
+  display: block;
+  margin-bottom: var(--wba-spacing-1);
+  font-size: var(--wba-font-size-h4);
+  line-height: var(--wba-line-height-h4);
 }
 
-.privacy-page li {
-    margin-bottom: 12px;
-    line-height: 1.6;
-    color: #444;
+/* Sand band. The shadow carries the colour to both edges of the page;
+   clip-path keeps it from spreading above and below. */
+#static-pages-content.privacy-page .privacy-choices {
+  margin-block: var(--wba-spacing-16);
+  padding-block: var(--wba-spacing-16);
+  background-color: var(--wba-color-sand);
+  box-shadow: 0 0 0 100vmax var(--wba-color-sand);
+  clip-path: inset(0 -100vmax);
 }
 
-.privacy-page b, 
-.privacy-page strong {
-    color: #333;
-    font-weight: 600;
+#static-pages-content.privacy-page .static-page-body .privacy-choices h2 {
+  margin-top: 0;
 }
 
-.privacy-page .effective-date {
-    color: #1C6E99;
-    margin-bottom: 25px;
-    text-align: center;
+#static-pages-content.privacy-page .static-page-body .privacy-choices li {
+  border-color: var(--wba-color-bark);
 }
 
-.privacy-page .intro {
-    font-size: 1.1em;
-    line-height: 1.8;
-    margin-bottom: 30px;
-    color: #444;
-}
+@media (max-width: 767px) {
+  #static-pages-content.privacy-page .static-page-body h2 {
+    margin-top: var(--wba-spacing-12);
+  }
 
-.privacy-page a {
-    color: #1C6E99;
-    text-decoration: none;
-    transition: color 0.2s;
-}
-
-.privacy-page a:hover {
-    color: #165779;
-    text-decoration: underline;
-}
-
-/* Responsive adjustments */
-@media (max-width: 768px) {
-    .privacy-container {
-        padding: 30px 15px;
-        margin-top: 20px;
-    }
-    
-    .privacy-page h1 {
-        font-size: 2em;
-    }
-    
-    .privacy-page h2 {
-        font-size: 1.4em;
-    }
-    
-    .privacy-page h3 {
-        font-size: 1.2em;
-    }
-}
-
-@media (max-width: 480px) {
-    .privacy-container {
-        padding: 25px 12px;
-    }
-    
-    .privacy-page h1 {
-        font-size: 1.8em;
-    }
-    
-    .privacy-page h2 {
-        font-size: 1.3em;
-    }
-    
-    .privacy-page ul, 
-    .privacy-page ol {
-        padding-left: 20px;
-    }
+  #static-pages-content.privacy-page .privacy-choices {
+    margin-block: var(--wba-spacing-12);
+    padding-block: var(--wba-spacing-12);
+  }
 }

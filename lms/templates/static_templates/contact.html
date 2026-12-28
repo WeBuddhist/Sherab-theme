@@ -5,49 +5,34 @@
 
 <%block name="pagetitle">${_("Contact Us")}</%block>
 
-<%block name="js_extra">
-<!-- Font Awesome for icons -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-<!-- custom contact page CSS -->
+<%block name="head_extra">
+<link rel="stylesheet" href="${static.url('custom_css/static-pages.css')}">
 <link rel="stylesheet" href="${static.url('custom_css/contact.css')}">
 </%block>
 
 <main id="main" aria-label="Content" tabindex="-1">
-    <section class="container about contact-page" id="static-pages-content">
-        <div class="contact-container">
+    <section class="container about static-page contact-page" id="static-pages-content">
+        <div class="static-page-header">
             <h1>
                 <%block name="pageheader">${page_header or _("Contact Us")}</%block>
             </h1>
-            
+        </div>
+        <div class="static-page-body">
             <div class="contact-info">
                 <div class="contact-item">
-                    <div class="contact-icon">
-                        <i class="fas fa-map-marker-alt fa-lg"></i>
-                    </div>
-                    <div class="contact-text">
-                        <p>Dharmaduta,<br>
-                        Trehan cottage, H. No. 112, Ward No.3,<br>
-                        Near Delek Hospital, Khara Danda Road<br>
-                        Dharamshala, Distt Kangra HP 176215</p>
-                    </div>
+                    <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+                    <p><b>Dharmaduta,</b>
+                    Trehan cottage, H. No. 112, Ward No.3,<br>
+                    Near Delek Hospital, Khara Danda Road<br>
+                    Dharamshala, Distt Kangra HP 176215</p>
                 </div>
-                
                 <div class="contact-item">
-                    <div class="contact-icon">
-                        <i class="fas fa-phone fa-lg"></i>
-                    </div>
-                    <div class="contact-text">
-                        <p>Phone: <a href="tel:+918580796453">+91-8580796453</a></p>
-                    </div>
+                    <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z"/></svg>
+                    <p><b>Phone:</b> <a href="tel:+918580796453">+91-8580796453</a></p>
                 </div>
-                
                 <div class="contact-item">
-                    <div class="contact-icon">
-                        <i class="fas fa-envelope fa-lg"></i>
-                    </div>
-                    <div class="contact-text">
-                        <p>Mail: <a href="mailto:info@sherab.org">info@sherab.org</a></p>
-                    </div>
+                    <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg>
+                    <p><b>Mail:</b> <a href="mailto:info@sherab.org">info@sherab.org</a></p>
                 </div>
             </div>
         </div>

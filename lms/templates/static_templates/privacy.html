@@ -5,17 +5,19 @@
 
 <%block name="pagetitle">${_("Privacy Policy for WeBuddhist Academy")}</%block>
 
-<%block name="js_extra">
-<!-- Add custom privacy page CSS -->
+<%block name="head_extra">
+<link rel="stylesheet" href="${static.url('custom_css/static-pages.css')}">
 <link rel="stylesheet" href="${static.url('custom_css/privacy.css')}">
 </%block>
 
 <main id="main" aria-label="Content" tabindex="-1">
-    <section class="container about privacy-page" id="static-pages-content">
-        <div class="privacy-container">
+    <section class="container about static-page privacy-page" id="static-pages-content">
+        <div class="static-page-header">
             <h1>
                 <%block name="pageheader">${page_header or _("Privacy Policy for WeBuddhist Academy")}</%block>
             </h1>
+        </div>
+        <div class="static-page-body">
             <p class="effective-date">
                 <b>Effective Date:</b> 2024-04-04
             </p>
@@ -24,7 +26,7 @@
                 Welcome to WeBuddhist Academy, an e-learning platform and mobile app designed to empower the next generation of Buddhists and Tibetans through education. WeBuddhist Academy is built on the open-edx platform, offering a wide range of educational resources and interactive learning experiences. This Privacy Policy outlines how we collect, use, protect, and share information about our users and their use of WeBuddhist Academy's services.
             </p>
         <h2>1. Information We Collect</h2>
-        <ul>
+        <ul class="privacy-list">
             <li>
                 <b>Personal Information:</b> We collect personal information you provide to us when you register for an account, enroll in a course, or otherwise interact with our services. This may include your name, email address, phone number, payment information, and any other information you choose to provide.
             </li>
@@ -36,7 +38,7 @@
             </li>
         </ul>
         <h2>2. How We Use Your Information</h2>
-        <ul>
+        <ul class="privacy-list">
             <li>
                 <b>To Provide and Improve Our Services:</b> We use your information to provide the services you request, personalize your experience, and improve the overall quality of WeBuddhist Academy's offerings.
             </li>
@@ -48,7 +50,7 @@
             </li>
         </ul>
         <h2>3. Sharing Your Information</h2>
-        <ul>
+        <ul class="privacy-list">
             <li>
                 <b>With Service Providers:</b> We may share your information with third-party service providers who perform services on our behalf, such as payment processing, data analysis, email delivery, and hosting services.
             </li>
@@ -56,18 +58,20 @@
                 <b>For Legal Reasons:</b> We may disclose your information if required by law or if we believe in good faith that such action is necessary to comply with legal processes, protect our rights or the safety of our users, or prevent fraud.
             </li>
         </ul>
-        <h2>4. Your Choices and Rights</h2>
-        <ul>
-            <li>
-                <b>Account Information:</b> You can review and update your account information through your account settings.
-            </li>
-            <li>
-                <b>Communication Preferences:</b> You can opt-out of receiving promotional communications from us by following the unsubscribe instructions in those messages.
-            </li>
-            <li>
-                <b>Access and Correction:</b> You have the right to request access to the personal information we hold about you and to request corrections to any inaccurate information.
-            </li>
-        </ul>
+        <div class="privacy-choices">
+            <h2>4. Your Choices and Rights</h2>
+            <ul class="privacy-list">
+                <li>
+                    <b>Account Information:</b> You can review and update your account information through your account settings.
+                </li>
+                <li>
+                    <b>Communication Preferences:</b> You can opt-out of receiving promotional communications from us by following the unsubscribe instructions in those messages.
+                </li>
+                <li>
+                    <b>Access and Correction:</b> You have the right to request access to the personal information we hold about you and to request corrections to any inaccurate information.
+                </li>
+            </ul>
+        </div>
         <h2>5. Data Security</h2>
         <p>
             We implement reasonable measures to protect your information from unauthorized access, use, or disclosure. However, no internet-based service can guarantee complete security.

@@ -23,23 +23,7 @@ body {
     font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
-/* Noto Serif Tibetan - restricted to Tibetan Unicode range only */
-@font-face {
-    font-family: "Noto Serif Tibetan";
-    src: url("../fonts/sherab_tibetan_fonts/Noto_Serif_Tibetan/NotoSerifTibetan-VariableFont_wght.ttf") format("truetype");
-    font-weight: 100 900;
-    font-display: swap;
-    unicode-range: U+0F00-0FFF;
-}
-
-/* Jomolhari - restricted to Tibetan Unicode range only */
-@font-face {
-    font-family: "Jomolhari";
-    src: url("../fonts/sherab_tibetan_fonts/Jomolhari/Jomolhari-Regular.ttf") format("truetype");
-    font-weight: normal;
-    font-display: swap;
-    unicode-range: U+0F00-0FFF;
-}
+/* Noto Serif Tibetan and Jomolhari are declared in wba-fonts.css. */
 
 /* Tibetan fonts - static/platform text uses Noto Serif Tibetan */
 :lang(bo) {

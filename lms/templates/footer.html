@@ -130,6 +130,11 @@
   <%include file="widgets/segment-io-footer.html" />
 % endif
 
+## Fonts and tokens again for pages that show this footer without main.html
+## (main_django.html: wiki, logout, OAuth authorize). On main.html pages the
+## browser reuses the already loaded files.
+<link rel="stylesheet" type="text/css" href="${static.url('css/wba-fonts.css')}">
+<link rel="stylesheet" type="text/css" href="${static.url('css/wba-design-system.css')}">
 <link rel="stylesheet" type="text/css" href="${static.url('custom_css/footer.css')}">
 <script type="text/javascript" src="${static.url('js/scroll-footer.js')}"></script>
 

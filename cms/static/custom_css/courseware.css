@@ -1,0 +1,1247 @@
+/*
+ * Course content inside the authoring MFE's unit iframe (the Studio
+ * /container_embed/ page, container_chromeless.html, body.view-container),
+ * styled to match the learning MFE. Studio's copy of
+ * lms/static/custom_css/courseware.css: keep the two in step.
+ *
+ * The authoring MFE's own frame is styled by brand-openedx; brand styles can't
+ * reach inside this iframe, so the brand values are repeated here.
+ *
+ * Only the component content (.xblock-render) is styled. Studio's own
+ * component header, Edit button, actions menu and drag handle are left as
+ * they are.
+ *
+ * Sections:
+ *   1. Fonts and base text
+ *   2. Problems: question, choices, dropdown, text input, buttons, feedback
+ *   3. Reading text (HTML component)
+ *   4. Video
+ *
+ * Open response assessments (ORA) are a separate plugin and are not styled here.
+ *
+ * Colours, fonts, sizes, spacing and radius come from the shared tokens
+ * (var(--wba-...)) in shared/_wba-design-system.scss, which
+ * follow brand-openedx paragon/_variables.scss. Change a colour there, not here.
+ *
+ * Selectors start at .view-container .xblock-render and follow the built-in
+ * block CSS (.xmodule_display.xmodule_ProblemBlock div.problem ...) so they
+ * outrank it.
+ */
+
+/* ===================================================================== */
+/* 1. Fonts and base text                                                */
+/* ===================================================================== */
+
+/* DM Sans, Noto Serif Tibetan and Jomolhari are declared in css/wba-fonts.css
+   (built from shared/_wba-fonts.scss, fonts from cms/static/fonts), which
+   container_chromeless.html loads before this file. */
+
+/* Tibetan inside components is drawn 2px larger than the text around it:
+   16px * 112.5% = 18px. size-adjust is a ratio, so the gain follows the text
+   size (about 1.5px at 12px, 3px at 26px). These fonts hold only the Tibetan
+   range, so English keeps its size. To change the Tibetan size, edit both
+   size-adjust values, here and in the LMS copy. */
+@font-face {
+  font-family: "Jomolhari Component";
+  src: url("../fonts/sherab_tibetan_fonts/Jomolhari/Jomolhari-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-display: swap;
+  unicode-range: U+0F00-0FFF;
+  size-adjust: 112.5%;
+}
+
+@font-face {
+  font-family: "Noto Serif Tibetan Component";
+  src: url("../fonts/sherab_tibetan_fonts/Noto_Serif_Tibetan/NotoSerifTibetan-VariableFont_wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0F00-0FFF;
+  size-adjust: 112.5%;
+}
+
+/* The page body stays as Studio draws it; only component content changes. */
+.view-container .xblock-render {
+  /* The shared font tokens, with the larger Tibetan fonts above. */
+  --wba-font-family-brand-ui: "DM Sans", "Noto Serif Tibetan Component", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --wba-font-family-course-content: "Jomolhari Component", "DM Sans", "Noto Serif Tibetan Component", "Segoe UI", Roboto, sans-serif;
+  color: var(--wba-color-espresso);
+  font-family: var(--wba-font-family-brand-ui);
+}
+
+/* Course-authored text: Tibetan in Jomolhari, everything else in DM Sans.
+   !important beats the built-in block CSS, as in the LMS copy.
+   Icon elements are left alone so their icon fonts keep working. */
+.view-container .xblock-render .xblock :is(h1, h2, h3, h4, h5, h6, p, li, label, legend, td, th, blockquote, dt, dd),
+.view-container .xblock-render .xblock div:not([class*="icon"]):not(.fa),
+.view-container .xblock-render .xblock span:not([class*="icon"]):not(.fa):not([class*="fa-"]) {
+  font-family: var(--wba-font-family-course-content) !important;
+}
+
+/* Studio's own controls around each component (header, Edit, menus, Add
+   component). Studio sets them in Open Sans, which has no Tibetan, so Tibetan
+   fell back to a system font. Open Sans stays first, so English is unchanged;
+   Tibetan uses Noto Serif Tibetan, as for interface text. */
+body.view-container,
+body.view-container :is(button, input, select, textarea) {
+  font-family: "Open Sans", "Noto Serif Tibetan", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* Jomolhari for the component name in its header, its Tibetan drawn 170% of
+   the text size: about 37px at Studio's 22px, clearly above the largest
+   standard Tibetan in the content (28px h1 drawn at 112.5%, 31.5px).
+   English keeps 22px. */
+@font-face {
+  font-family: "Jomolhari Component Name";
+  src: url("../fonts/sherab_tibetan_fonts/Jomolhari/Jomolhari-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-display: swap;
+  unicode-range: U+0F00-0FFF;
+  size-adjust: 170%;
+}
+
+.view-container .wrapper-xblock .xblock-header .xblock-display-name {
+  font-family: "Open Sans", "Jomolhari Component Name", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* Studio keeps the name on one 28px line and hides the rest, which cut off
+   the top and bottom of stacked Tibetan letters and the end of long names.
+   The name now wraps, with a line tall enough for Tibetan. */
+.view-container .wrapper .wrapper-xblock .xblock-header-primary .header-details .xblock-display-title {
+  overflow: visible;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.view-container .wrapper .wrapper-xblock .xblock-header-primary .header-details .xblock-display-name {
+  line-height: 2.1;
+}
+
+.view-container .xblock-render .xblock a {
+  color: var(--wba-color-dharma-teal);
+  text-decoration-color: rgba(var(--wba-color-dharma-teal-rgb), 0.35);
+  text-underline-offset: 3px;
+}
+
+.view-container .xblock-render .xblock a:hover,
+.view-container .xblock-render .xblock a:focus {
+  color: var(--wba-secondary-active);
+  text-decoration-color: currentColor;
+}
+
+.view-container .xblock-render .xblock :focus-visible {
+  outline: 3px solid var(--wba-color-dharma-teal);
+  outline-offset: 2px;
+}
+
+/* Studio's component header already shows the display name; hide the
+   learner-facing title inside the content so it isn't shown twice.
+   (Studio only: LMS has no component header, so its copy keeps the title.) */
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock .problem-header,
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock h3.hd.hd-2 {
+  display: none;
+}
+
+/* Studio draws a 1px divider under each component's header bar
+   (course-unit-mfe-iframe-bundle.scss, .xblock-header-primary::before).
+   Components are already separate cards, so the divider isn't needed. */
+.view-container .wrapper-xblock .xblock-header .xblock-header-primary::before {
+  display: none;
+}
+
+/* Line the component content up with the title in the header bar, as in
+   Learning, where the title and content share one column. Studio pads the
+   header 24px but the content only 20px (course-unit-mfe-iframe-bundle.scss). */
+.view-container .wrapper .wrapper-xblock.level-element .xblock-render {
+  padding-left: var(--wba-spacing-6);
+  padding-right: var(--wba-spacing-6);
+}
+
+/* ===================================================================== */
+/* 2. Problems                                                           */
+/* ===================================================================== */
+
+/* Problem title and points ("1 point possible (graded)"). */
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock .problem-header {
+  margin: 0 0 var(--wba-spacing-1);
+  color: var(--wba-color-espresso);
+  font-size: 21px;
+  font-weight: var(--wba-font-weight-semibold);
+  line-height: 1.6;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock .problem-progress {
+  margin-bottom: 18px;
+  color: var(--wba-color-clay);
+  font-size: 13.5px;
+}
+
+/* The question and its instructions. */
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem p,
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .response-fieldset-legend,
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .problem-group-label {
+  color: var(--wba-color-espresso);
+  font-size: 16.5px;
+  line-height: 1.9;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .response-fieldset-legend,
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .problem-group-label {
+  display: block;
+  margin-bottom: var(--wba-spacing-3);
+  font-weight: var(--wba-font-weight-medium);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .question-description {
+  margin: -4px 0 var(--wba-spacing-3);
+  color: var(--wba-color-clay);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+/* --- Choices (single and multiple select) ---------------------------- */
+
+/* Each choice is a bordered row; the real radio/checkbox (still the focusable,
+   clickable control) sits inside it on the left, drawn as the design's mark:
+   a tan ring, saffron once chosen, green/red after submitting. */
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup .field {
+  position: relative;
+  margin-bottom: 10px;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input[type="radio"],
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 18px;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  border: 1.8px solid var(--wba-color-bark);
+  border-radius: var(--wba-border-radius-circle);
+  background: var(--wba-color-white);
+  box-shadow: none;
+  transform: translateY(-50%);
+  cursor: pointer;
+  transition: border-color var(--wba-interaction-transition), background var(--wba-interaction-transition), box-shadow var(--wba-interaction-transition);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input[type="checkbox"] {
+  border-radius: 6px;
+}
+
+/* Chosen: radio is a saffron disc with a white ring; checkbox a white tick. */
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input[type="radio"]:checked {
+  border-color: var(--wba-color-saffron);
+  background: var(--wba-color-saffron);
+  box-shadow: inset 0 0 0 3.5px var(--wba-color-white);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input[type="checkbox"]:checked {
+  border-color: var(--wba-color-saffron);
+  background: var(--wba-color-saffron) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='5 12.5 10 17.5 19 7.5'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input[type="radio"]:focus-visible,
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input[type="checkbox"]:focus-visible {
+  outline: 3px solid var(--wba-color-dharma-teal);
+  outline-offset: 2px;
+}
+
+/* After submitting, the mark follows its row's result. */
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup .field:has(.choicegroup_correct) input:checked {
+  border-color: var(--wba-success-text);
+  background-color: var(--wba-success-text);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup .field:has(.choicegroup_incorrect) input:checked {
+  border-color: var(--wba-color-danger);
+  background-color: var(--wba-color-danger);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup label {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 14px 18px 14px 50px;
+  border: 1.5px solid var(--wba-color-dusk);
+  border-radius: var(--wba-border-radius-lg);
+  background: var(--wba-color-white);
+  color: var(--wba-color-espresso);
+  font-size: 15.5px;
+  line-height: 1.8;
+  cursor: pointer;
+  transition: border-color var(--wba-interaction-transition), background var(--wba-interaction-transition), box-shadow var(--wba-interaction-transition);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input:hover + label,
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input + label:hover {
+  border: 1.5px solid var(--wba-color-bark);
+  background: var(--wba-color-parchment);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input:focus + label {
+  border: 1.5px solid var(--wba-color-bark);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input:focus-visible + label {
+  outline: 3px solid var(--wba-color-dharma-teal);
+  outline-offset: 2px;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input:checked + label {
+  border: 1.5px solid var(--wba-color-saffron);
+  background: var(--wba-color-white);
+}
+
+/* After submitting: green for correct, red for incorrect, saffron for partly. */
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input + label.choicegroup_correct,
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input:hover + label.choicegroup_correct,
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input:focus + label.choicegroup_correct {
+  border: 1.5px solid var(--wba-success-text);
+  background: var(--wba-success-bg);
+  box-shadow: inset 0 0 0 1px var(--wba-success-text);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input + label.choicegroup_incorrect,
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input:hover + label.choicegroup_incorrect,
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input:focus + label.choicegroup_incorrect {
+  border: 1.5px solid var(--wba-color-danger);
+  background: var(--wba-error-bg);
+  box-shadow: inset 0 0 0 1px var(--wba-color-danger);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input + label.choicegroup_partially-correct,
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input:hover + label.choicegroup_partially-correct,
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input:focus + label.choicegroup_partially-correct {
+  border: 1.5px solid var(--wba-accent-hover);
+  background: var(--wba-color-parchment);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input + label.choicegroup_correct .status-icon::after {
+  color: var(--wba-success-text);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .choicegroup input + label.choicegroup_incorrect .status-icon::after {
+  color: var(--wba-color-danger);
+}
+
+/* Hide the legacy tick/cross under the inputs; the result banner below says
+   the same. Studio's copy of the rule in lms/static/custom_css/style.css,
+   which Studio doesn't load. */
+.view-container .xblock-render .problem .status .status-icon,
+.view-container .xblock-render .problem .status.correct::after,
+.view-container .xblock-render .problem .status.incorrect::after,
+.view-container .xblock-render .problem .status.unanswered::after {
+  display: none !important;
+}
+
+/* --- Dropdown and text input ------------------------------------------ */
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem select,
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .capa_inputtype.textline input[type="text"] {
+  box-sizing: border-box;
+  min-height: 48px;
+  max-width: 380px;
+  padding: var(--wba-spacing-2) 14px;
+  border: 1.5px solid var(--wba-color-dusk);
+  border-radius: 10px;
+  background-color: var(--wba-color-white);
+  color: var(--wba-color-espresso);
+  font-family: var(--wba-font-family-course-content);
+  font-size: 15.5px;
+  line-height: 1.6;
+  transition: border-color var(--wba-interaction-transition), box-shadow var(--wba-interaction-transition);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem select {
+  width: 100%;
+  padding-right: 42px;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B3300' stroke-width='2' stroke-linecap='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-position: right 14px center;
+  background-repeat: no-repeat;
+  background-size: 16px;
+  cursor: pointer;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem select:hover,
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .capa_inputtype.textline input[type="text"]:hover {
+  border-color: var(--wba-color-bark);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem select:focus,
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .capa_inputtype.textline input[type="text"]:focus {
+  border-color: var(--wba-color-saffron);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(var(--wba-color-saffron-rgb), 0.25);
+}
+
+/* The text input's wrapper carries the result once submitted. */
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .capa_inputtype.textline .correct input[type="text"] {
+  border-color: var(--wba-success-text);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .capa_inputtype.textline .incorrect input[type="text"] {
+  border-color: var(--wba-color-danger);
+}
+
+/* "Answer: ..." shown after Show answer. */
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .answer {
+  color: var(--wba-success-text);
+  font-size: var(--wba-font-size-caption);
+  font-weight: var(--wba-font-weight-semibold);
+}
+
+/* --- Buttons ---------------------------------------------------------- */
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .action {
+  margin-top: 22px;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .action .submit-attempt-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--wba-spacing-3) 18px;
+}
+
+/* Submit: the saffron call to action. */
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .action .submit-attempt-container .submit {
+  min-height: 44px;
+  margin: 0;
+  padding: var(--wba-spacing-3) 30px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--wba-color-saffron);
+  box-shadow: none;
+  color: var(--wba-color-espresso);
+  font-family: var(--wba-font-family-brand-ui);
+  font-size: 14.5px;
+  font-weight: var(--wba-font-weight-semibold);
+  text-shadow: none;
+  transition: background var(--wba-interaction-transition);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .action .submit-attempt-container .submit:hover:not([disabled]),
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .action .submit-attempt-container .submit:focus:not([disabled]) {
+  background: var(--wba-accent-hover);
+  color: var(--wba-color-espresso);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .action .submit-attempt-container .submit[disabled] {
+  background: var(--wba-color-sand);
+  color: var(--wba-color-stone);
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+/* "You have used 0 of 2 attempts". */
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .action .submission-feedback {
+  margin: 0;
+  color: var(--wba-color-clay);
+  font-size: var(--wba-font-size-caption);
+}
+
+/* Save as a teal text button; Show answer, Reset and Hint as quiet bordered
+   buttons. The built-in block CSS forces a blue hover colour with !important,
+   so the colours here are !important too. */
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .action .problem-action-buttons-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px 14px;
+  margin-top: 22px;
+}
+
+/* Each button leads with a small Bootstrap Icons glyph. */
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .action .problem-action-btn .icon {
+  display: none;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .action .problem-action-btn::before {
+  font-family: "bootstrap-icons";
+  font-size: var(--wba-font-size-caption);
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .action .problem-action-btn.save::before { content: "\f1a2"; }
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .action .problem-action-btn.show::before { content: "\f341"; }
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .action .problem-action-btn.reset::before { content: "\f117"; }
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .action .problem-action-btn.hint-button::before { content: "\f46b"; }
+
+@media (max-width: 560px) {
+  .view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .action .problem-action-buttons-wrapper {
+    justify-content: space-between;
+  }
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .action .problem-action-button-wrapper {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .action .problem-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  max-width: none;
+  margin: 0;
+  padding: 6px 14px;
+  border: 1.5px solid var(--wba-color-bark);
+  border-radius: var(--wba-border-radius-md);
+  background: var(--wba-color-white);
+  color: var(--wba-color-deep-brown) !important;
+  font-family: var(--wba-font-family-brand-ui);
+  font-size: 13.5px;
+  font-weight: var(--wba-font-weight-semibold);
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background var(--wba-interaction-transition), border-color var(--wba-interaction-transition), color var(--wba-interaction-transition);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .action .problem-action-btn:hover:not([disabled]),
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .action .problem-action-btn:focus:not([disabled]),
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .action .problem-action-btn:active:not([disabled]) {
+  border-color: var(--wba-color-deep-saffron);
+  background: var(--wba-color-linen);
+  color: var(--wba-color-espresso) !important;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .action .problem-action-btn.save {
+  border-color: transparent;
+  background: transparent;
+  color: var(--wba-color-dharma-teal) !important;
+}
+
+/* Save hovers to a soft teal fill rather than an underline. */
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .action .problem-action-btn.save:hover:not([disabled]),
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .action .problem-action-btn.save:focus:not([disabled]) {
+  border-color: var(--wba-info-border);
+  background: var(--wba-info-bg);
+  color: var(--wba-secondary-active) !important;
+}
+
+/* No underlines on any action button; the btn-link class adds them on hover. */
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .action .problem-action-btn,
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .action .problem-action-btn * {
+  text-decoration: none !important;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .action .problem-action-btn[disabled] {
+  border-color: var(--wba-color-dusk);
+  background: var(--wba-color-white);
+  color: var(--wba-color-stone) !important;
+  cursor: not-allowed;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .action .problem-action-btn.save[disabled] {
+  border-color: transparent;
+  background: transparent;
+}
+
+/* --- Feedback banners (correct, incorrect, saved, hints, answer shown) -- */
+
+/* A flat tinted card with the icon in a coloured circle, per tone: saved and
+   warnings tan, correct green, incorrect red, answer shown and hints teal. */
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .notification {
+  display: flex;
+  float: none;
+  align-items: center;
+  gap: 14px;
+  margin-top: 26px;
+  padding: 18px 22px;
+  border: 1px solid var(--wba-color-bark);
+  border-radius: var(--wba-border-radius-lg);
+  background: var(--wba-color-parchment);
+  box-shadow: none;
+  color: var(--wba-color-deep-brown);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .notification.is-hidden {
+  display: none;
+}
+
+/* The problem script reveals banners with jQuery's show(), which sets an
+   inline display: block; keep those in the flex layout. */
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .notification[style*="display: block"] {
+  display: flex !important;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .notification .notification-btn-wrapper {
+  float: none;
+  margin-left: auto;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .notification .notification-message {
+  flex: 1 1 auto;
+  width: auto;
+  margin: 0;
+  color: inherit;
+  font-family: var(--wba-font-family-brand-ui);
+  font-size: var(--wba-font-size-body-sm);
+  font-weight: var(--wba-font-weight-bold);
+  line-height: 1.5;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .notification .icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  position: static;
+  float: none;
+  width: 30px;
+  height: 30px;
+  margin: 0;
+  border-radius: var(--wba-border-radius-circle);
+  background: var(--wba-color-clay);
+  color: var(--wba-color-white);
+  font-size: 15px;
+  line-height: 1;
+}
+
+/* The glyphs below are Bootstrap Icons codes. In LMS, style.css switches the
+   banner icons to that font; Studio doesn't load style.css, so it's done here. */
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .notification .icon.fa::before {
+  font-family: "bootstrap-icons" !important;
+  font-weight: normal !important;
+  font-style: normal !important;
+  font-variant: normal !important;
+  text-transform: none !important;
+  line-height: 1 !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Plain glyphs inside the circle, in place of the theme's filled-circle ones. */
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .notification .icon.fa.fa-check::before { content: "\f633" !important; }
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .notification .icon.fa.fa-close::before { content: "\f659" !important; }
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .notification .icon.fa.fa-info-circle::before { content: "\f646" !important; }
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .notification .icon.fa.fa-exclamation-circle::before { content: "\f63c" !important; }
+/* Answer-shown banner: the eye from the Show answer button, in a circle like the others. */
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .notification.general.notification-show-answer .icon { border-radius: var(--wba-border-radius-circle); background: var(--wba-success-text); }
+/* Green like the correct choice the answer highlights. */
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .notification.general.notification-show-answer { border-color: var(--wba-success-text); background: var(--wba-success-bg); color: var(--wba-success-text); }
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .notification.notification-show-answer .icon.fa::before { content: "\f341" !important; }
+/* Saved banner: a bookmark with a tick, to match the Save button's bookmark. */
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .notification .icon.fa.fa-save::before { content: "\f196" !important; }
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .notification .icon.fa.fa-question::before { content: "\f64e" !important; }
+
+/* Saved (not yet graded) and gentle alerts: yellow. */
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .notification.warning {
+  border-color: var(--wba-warning-border);
+  background: var(--wba-warning-bg);
+  color: var(--wba-warning-text);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .notification.warning .icon {
+  background: var(--wba-warning-icon);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .notification.success {
+  border-color: var(--wba-success-text);
+  background: var(--wba-success-bg);
+  color: var(--wba-success-text);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .notification.success .icon {
+  background: var(--wba-success-text);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .notification.error {
+  border-color: var(--wba-color-danger);
+  background: var(--wba-error-bg);
+  color: var(--wba-color-danger-dark);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .notification.error .icon {
+  background: var(--wba-color-danger);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .notification.general,
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .notification.problem-hint {
+  border-color: var(--wba-color-dharma-teal);
+  background: var(--wba-info-bg-light);
+  color: var(--wba-secondary-active);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .notification.general .icon,
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .notification.problem-hint .icon {
+  border-radius: var(--wba-border-radius-md);
+  background: var(--wba-color-dharma-teal);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_ProblemBlock div.problem .notification .notification-btn {
+  min-height: 36px;
+  padding: 7px 14px;
+  border: 1.5px solid var(--wba-color-bark);
+  border-radius: 10px;
+  background: var(--wba-color-white);
+  color: var(--wba-color-deep-brown);
+  font-family: var(--wba-font-family-brand-ui);
+  font-size: 13.5px;
+  font-weight: var(--wba-font-weight-semibold);
+}
+
+/* ===================================================================== */
+/* 3. Reading text (HTML component)                                      */
+/* ===================================================================== */
+
+.view-container .xblock-render .xmodule_display.xmodule_HtmlBlock {
+  color: var(--wba-color-umber);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_HtmlBlock p,
+.view-container .xblock-render .xmodule_display.xmodule_HtmlBlock li {
+  color: var(--wba-color-umber);
+  font-size: var(--wba-font-size-body-sm);
+  line-height: 1.8;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_HtmlBlock h1,
+.view-container .xblock-render .xmodule_display.xmodule_HtmlBlock h2 {
+  color: var(--wba-color-espresso);
+  font-weight: var(--wba-font-weight-semibold);
+  line-height: 1.35;
+}
+
+/* Keep headings below the unit title above the iframe (34px, 30px on phones:
+   .unit-title-container h3 in brand-openedx paragon/_learning.scss). */
+.view-container .xblock-render .xmodule_display.xmodule_HtmlBlock h1 {
+  font-size: 28px;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_HtmlBlock h2 {
+  font-size: 26px;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_HtmlBlock h3 {
+  color: var(--wba-color-deep-saffron);
+  font-size: var(--wba-font-size-body-sm);
+  font-weight: var(--wba-font-weight-bold);
+  line-height: 1.5;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_HtmlBlock h4,
+.view-container .xblock-render .xmodule_display.xmodule_HtmlBlock h5,
+.view-container .xblock-render .xmodule_display.xmodule_HtmlBlock h6 {
+  color: var(--wba-color-espresso);
+  font-weight: var(--wba-font-weight-bold);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_HtmlBlock blockquote {
+  margin: var(--wba-spacing-5) 0;
+  padding: 18px 22px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--wba-color-parchment);
+  color: var(--wba-color-espresso);
+  font-size: 17px;
+  line-height: 2;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_HtmlBlock img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_HtmlBlock hr {
+  border: 0;
+  border-top: 1px solid var(--wba-color-sand);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_HtmlBlock table {
+  border-collapse: collapse;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_HtmlBlock th,
+.view-container .xblock-render .xmodule_display.xmodule_HtmlBlock td {
+  padding: 10px 14px;
+  border: 1px solid var(--wba-color-dusk);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_HtmlBlock th {
+  background: var(--wba-color-parchment);
+  color: var(--wba-color-espresso);
+  font-weight: var(--wba-font-weight-semibold);
+}
+
+/* ===================================================================== */
+/* 4. Video                                                              */
+/* ===================================================================== */
+
+/* Rounded frame on parchment, as the design's 16:9 video box. */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .tc-wrapper {
+  overflow: hidden;
+  border: 1px solid var(--wba-color-dusk);
+  border-radius: 14px;
+  background: var(--wba-color-parchment);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .video-wrapper {
+  background: var(--wba-color-espresso);
+}
+
+/* Control bar: the player's default grey, with a saffron progress line. */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .video-wrapper .video-controls {
+  border-top: 0;
+  color: var(--wba-color-parchment);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .video-wrapper .video-controls .slider {
+  border-color: transparent;
+  background: rgba(var(--wba-color-white-rgb), 0.18);
+}
+
+/* The played part of the progress line (.ui-widget-header). */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .video-wrapper .video-controls .slider .ui-widget-header {
+  border-color: var(--wba-color-saffron);
+  background: var(--wba-color-saffron);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .video-wrapper .video-controls .slider .ui-slider-handle {
+  border-color: var(--wba-color-saffron);
+  background: var(--wba-color-saffron);
+  box-shadow: none;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .video-wrapper .video-controls .control,
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .video-wrapper .video-controls button {
+  color: rgba(var(--wba-color-parchment-rgb), 0.85);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .video-wrapper .video-controls .control:hover,
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .video-wrapper .video-controls .control:focus,
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .video-wrapper .video-controls button:hover,
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .video-wrapper .video-controls button:focus {
+  color: var(--wba-color-saffron);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .video-wrapper .video-controls .vidtime {
+  color: rgba(var(--wba-color-parchment-rgb), 0.7);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Invisible bridge under the pop-up menus of the control bar: transcript language, speed and the
+   volume slider. Each pop-up floats a little above its button and the player closes it the moment
+   the pointer leaves the button's area; the gap sits over the YouTube frame, which takes the
+   pointer. The bridge belongs to the pop-up, so moving up to it never leaves that area. It only
+   exists while the pop-up is open. */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .video-wrapper .video-controls .secondary-controls .lang .langs-list::after,
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .video-wrapper .video-controls .secondary-controls .speeds .video-speeds::after,
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .video-wrapper .video-controls .secondary-controls .volume .volume-slider-container::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 16px;
+}
+
+/* Transcript panel beside or under the video. */
+/* The player jumps the list one line at a time (jQuery scrollTo with no duration); smooth
+   scrolling turns each jump into a short glide so the highlighted line doesn't snap. */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles {
+  overflow-x: hidden;
+  background: var(--wba-color-white);
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles {
+    scroll-behavior: auto;
+  }
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .subtitles-menu {
+  /* Lets the start/end rows below adapt to the panel's width (container queries). */
+  container-type: inline-size;
+  padding: 0 var(--wba-spacing-2);
+}
+
+/* One transcript line. The background sits on the li and the padding on its span: the player
+   centres the playing line using the li's height without its own padding, so this keeps it centred. */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .subtitles-menu li:not(.spacing) {
+  margin: 0 0 var(--wba-spacing-1);
+  border-radius: var(--wba-border-radius-md);
+  color: var(--wba-color-clay);
+  font-weight: var(--wba-font-weight-body);
+  text-decoration: none;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .subtitles-menu li:not(.spacing) span {
+  padding: var(--wba-spacing-2) var(--wba-spacing-3);
+  cursor: pointer;
+}
+
+/* The line being spoken: a sand block, dark text, same weight as the rest so nothing rewraps. */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .subtitles-menu li.current {
+  background-color: var(--wba-color-sand);
+  color: var(--wba-color-espresso);
+  font-weight: var(--wba-font-weight-body);
+}
+
+/* Hover: the same block, lighter, so the playing line stays the strongest. */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .subtitles-menu li:not(.spacing):not(.current):hover {
+  background-color: var(--wba-color-linen);
+  color: var(--wba-color-umber);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .subtitles-menu li:hover,
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .subtitles-menu li:focus {
+  text-decoration: none;
+}
+
+/* Keyboard focus (the player adds .focused only when a line is reached by Tab). */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .subtitles-menu li.focused {
+  outline: 2px solid var(--wba-color-saffron);
+  outline-offset: -2px;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .subtitles-menu li span:focus {
+  outline: none;
+}
+
+/* Space above the first line. The player sets it inline to half the panel, so that line 1 can sit
+   in the middle; this halves it. !important is needed to win over the inline height. */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .subtitles-menu li.spacing:first-child {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 120px !important;
+}
+
+/* "Start of transcript. Skip to the end." (top) and "End of transcript. Skip to the start." (bottom),
+   drawn as a list header and footer: a small uppercase label on the left, lined up with the
+   transcript text, the action on the right, and a thin rule between them and the lines (under the
+   header, over the footer). Only the action is styled and clickable as a link.
+   The player builds each as ONE link with one sentence, which CSS can't split, so the link's own text
+   is hidden (it stays for screen readers, who hear the full sentence) and redrawn in two parts:
+   ::before is the label, ::after the action. The words are English, written here; this assumes an
+   English-only learner interface. */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-start,
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-end {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: var(--wba-spacing-2) var(--wba-spacing-3);
+  gap: var(--wba-spacing-2);
+  border: 0;
+  background: linear-gradient(var(--wba-color-dusk), var(--wba-color-dusk)) left bottom / 100% 1px no-repeat;
+  font-family: var(--wba-font-family-brand-ui);
+  font-size: 0;
+  line-height: 0;
+  text-decoration: none;
+  white-space: nowrap;
+  /* Only the action (::after) takes clicks; the label and rule are not part of the link. */
+  pointer-events: none;
+}
+
+/* The footer's rule sits above it, between the last line and the label. */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-end {
+  background-position: left top;
+}
+
+/* The header sticks to the top of the panel; the gap falls between it and line 1. */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .subtitles-menu li.spacing:first-child {
+  align-items: flex-start;}
+
+/* The label: small-caps caption, quiet. It never wraps or gets cut; both texts scale down together
+   in narrow panels instead. */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-start::before,
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-end::before {
+  flex: 0 0 auto;
+  color: var(--wba-color-clay);
+  /* Small caps: every letter as a capital at lower-case height. They come out smaller than real
+     capitals, so the size is larger to match. */
+  /* Shrinks with the panel's width (cqi = 1% of it) so label and button always fit side by
+     side on one line: 12px in a wide panel, down to 9px in a narrow one. */
+  font-size: clamp(9px, calc(4.7cqi - 3px), 12px);
+  font-weight: var(--wba-font-weight-semibold);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.04em;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-start::before {
+  content: "Start of transcript";
+  content: "Start of transcript" / "";
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-end::before {
+  content: "End of transcript";
+  content: "End of transcript" / "";
+}
+
+/* The action: a filled teal-soft pill on the right, the only clickable part. */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-start::after,
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-end::after {
+  flex: 0 0 auto;
+  margin-left: auto;
+  box-sizing: border-box;
+  min-width: 24px;
+  height: 24px;
+  padding: 4px 10px;
+  white-space: nowrap;
+  text-align: center;
+  border-radius: var(--wba-border-radius-full);
+  background: var(--wba-info-bg);
+  color: var(--wba-color-dharma-teal);
+  font-size: clamp(9px, calc(4.7cqi - 3px), 12px);
+  font-weight: var(--wba-font-weight-semibold);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.03em;
+  line-height: 16px;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background-color 120ms ease, transform 120ms ease;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-start::after {
+  content: "Skip to the end \2193";
+  content: "Skip to the end \2193" / "";
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-end::after {
+  content: "Skip to the start \2191";
+  content: "Skip to the start \2191" / "";
+}
+
+/* Narrow panel (e.g. transcript beside the video): tighten the row's and the button's sides so both
+   texts keep room. */
+@container (max-width: 260px) {
+  .view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-start,
+  .view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-end {
+    padding-right: var(--wba-spacing-1);
+    padding-left: var(--wba-spacing-1);
+  }
+
+  .view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-start::after,
+  .view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-end::after {
+    padding-right: 6px;
+    padding-left: 6px;
+  }
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-start:hover::after,
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-end:hover::after {
+  background: var(--wba-info-border);
+  color: var(--wba-secondary-active);
+  text-decoration: none;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-start:active::after,
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-end:active::after {
+  transform: translateY(1px);
+}
+
+/* No underline on the action, whatever the link's state (the platform underlines links on hover). */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-start:hover,
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-start:focus,
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-end:hover,
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-end:focus {
+  text-decoration: none !important;
+}
+
+/* Clicking focuses the whole link; the platform's focus outline would box the full row. Keyboard
+   focus rings only the action instead (below). */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-start:focus,
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-end:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-start:focus-visible::after,
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .transcript-end:focus-visible::after {
+  outline: 2px solid var(--wba-color-saffron);
+  outline-offset: 2px;
+}
+
+/* Footer: sticks to the bottom of the last gap, stretched across; the gap falls between the last
+   line and it. */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .subtitles .subtitles-menu li.spacing:last-of-type .transcript-end {
+  top: auto;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: auto;
+}
+
+/* Downloads and transcript links below the video. */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads a,
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .btn-link {
+  color: var(--wba-color-dharma-teal);
+}
+
+/* Transcript downloads: one compact row as wide as the player, "Transcripts" on the left, the
+   file buttons on the right. The section under the video is a flex row that only shrink-wraps its
+   children, so both levels are told to grow. */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-video-bottom-section .wrapper-downloads {
+  flex: 1 1 auto;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .wrapper-download-transcripts {
+  flex: 1 1 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wba-spacing-2);
+  margin-top: var(--wba-spacing-3);
+  padding: var(--wba-spacing-2) var(--wba-spacing-2) var(--wba-spacing-2) var(--wba-spacing-4);
+  border: 1px solid var(--wba-color-dusk);
+  border-radius: var(--wba-border-radius-lg);
+  background: var(--wba-color-white);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .wrapper-download-transcripts .hd {
+  margin: 0;
+  color: var(--wba-color-espresso);
+  font-family: var(--wba-font-family-brand-ui) !important;
+  font-size: 15px;
+  font-weight: var(--wba-font-weight-semibold);
+  line-height: 20px;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .wrapper-download-transcripts .list-download-transcripts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wba-spacing-2);
+  margin: 0;
+  padding: 0;
+}
+
+/* Each file option is a pill. The icon sits outside the link in the template, so the li is the pill
+   and the link's ::after covers all of it: a click anywhere still lands on the link, which keeps the
+   player's format choice (it reads data-value from the clicked link) working. */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .wrapper-download-transcripts .list-download-transcripts .transcript-option {
+  position: relative;
+  gap: 6px;
+  min-height: 34px;
+  box-sizing: border-box;
+  padding: 0 14px 0 12px;
+  border: 1px solid var(--wba-color-dusk);
+  border-radius: var(--wba-border-radius-full);
+  background: var(--wba-color-white);
+  transition: background-color var(--wba-interaction-transition), border-color var(--wba-interaction-transition), transform var(--wba-interaction-transition);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .wrapper-download-transcripts .list-download-transcripts .transcript-option:hover {
+  border-color: var(--wba-color-bark);
+  background: var(--wba-color-linen);
+}
+
+/* Pressed: a step darker than hover and nudged down slightly, so a click (or a tap on a phone,
+   where there is no hover) visibly registers. */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .wrapper-download-transcripts .list-download-transcripts .transcript-option:active {
+  border-color: var(--wba-color-clay);
+  background: var(--wba-color-sand);
+  transform: translateY(1px);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .wrapper-download-transcripts .list-download-transcripts .transcript-option:active a.btn-link {
+  color: var(--wba-color-espresso);
+}
+
+/* Outline only when the button is reached with the keyboard, never after a mouse click or tap. */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .wrapper-download-transcripts .list-download-transcripts .transcript-option:has(a.btn-link:focus-visible) {
+  outline: 2px solid var(--wba-color-saffron);
+  outline-offset: 2px;
+}
+
+/* The template's Font Awesome icon draws blank here, so it is hidden and the link draws the
+   icon itself: an SVG used as a mask, painted in the link's text colour. */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .wrapper-download-transcripts .list-download-transcripts .transcript-option .icon {
+  display: none;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .wrapper-download-transcripts .list-download-transcripts .transcript-option a.btn-link::before {
+  content: "";
+  display: inline-block;
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  margin-right: 6px;
+  vertical-align: -2px;
+  background-color: var(--wba-color-deep-saffron);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11'/%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3Cpath d='M5 20h14'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11'/%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3Cpath d='M5 20h14'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .wrapper-download-transcripts .list-download-transcripts .transcript-option a.btn-link {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--wba-color-deep-brown);
+  font-family: var(--wba-font-family-brand-ui);
+  font-size: 13px !important;
+  font-weight: var(--wba-font-weight-medium);
+  line-height: 18px;
+  text-decoration: none;
+  text-transform: none;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .wrapper-download-transcripts .list-download-transcripts .transcript-option a.btn-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .wrapper-download-transcripts .list-download-transcripts .transcript-option:hover a.btn-link {
+  color: var(--wba-color-espresso);
+}
+
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .wrapper-download-transcripts .list-download-transcripts .transcript-option a.btn-link:focus {
+  outline: none;
+}
+
+/* The LMS forces an underline on .btn-link hover and focus with !important (and phones keep the
+   hover state after a tap), so it is taken off here with a more specific !important. */
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .wrapper-download-transcripts .list-download-transcripts .transcript-option a.btn-link,
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .wrapper-download-transcripts .list-download-transcripts .transcript-option a.btn-link:hover,
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .wrapper-download-transcripts .list-download-transcripts .transcript-option a.btn-link:focus,
+.view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .wrapper-download-transcripts .list-download-transcripts .transcript-option a.btn-link:active {
+  text-decoration: none !important;
+}
+
+/* Phones (425px and narrower): "Transcripts" on its own line, then the two buttons stacked at
+   full width with matching padding, so the row lines up with the video above. */
+@media (max-width: 425px) {
+  .view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .wrapper-download-transcripts {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--wba-spacing-3);
+    padding: var(--wba-spacing-3);
+  }
+
+  .view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .wrapper-download-transcripts .list-download-transcripts {
+    flex-direction: column;
+    gap: var(--wba-spacing-2);
+  }
+
+  .view-container .xblock-render .xmodule_display.xmodule_VideoBlock .video .wrapper-downloads .wrapper-download-transcripts .list-download-transcripts .transcript-option {
+    width: 100%;
+    min-height: 40px;
+    justify-content: center;
+    padding: 0 var(--wba-spacing-4);
+  }
+}

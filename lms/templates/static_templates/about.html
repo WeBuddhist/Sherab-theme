@@ -5,79 +5,57 @@
 
 <%block name="pagetitle">${_("About Us")}</%block>
 
-<%block name="js_extra">
-<!-- Add custom about page CSS -->
-<link rel="stylesheet" href="${static.url('custom_css/about.css')}">
+<%block name="head_extra">
+<link rel="stylesheet" href="${static.url('custom_css/static-pages.css')}">
 </%block>
 
 <main id="main" aria-label="Content" tabindex="-1">
-    <section class="container about about-page" id="static-pages-content">
-        <div class="about-container">
+    <section class="container about static-page about-page" id="static-pages-content">
+        <div class="static-page-header">
             <h1>
                 <%block name="pageheader">${page_header or _("About Us")}</%block>
             </h1>
-
-            <h2>WeBuddhist Academy: Democratizing Education for Buddhists and Tibetans</h2>
-            <p>
-                WeBuddhist Academy is an e-learning mobile app designed to empower the next generation of Buddhists and Tibetans by providing accessible and affordable education. The app offers a wide range of courses across various disciplines, including Buddhist philosophy, Tibetan language, and professional development skills. WeBuddhist Academy is developed and maintained by Dharmaduta. It was built using open-edx, an open source e-learning solutions.
-            </p>
-
-            <div class="mission">
-                <h2>Mission:</h2>
-                <p>WeBuddhist Academy's mission is to democratize education and facilitate professional growth for Buddhists and Tibetans around the world. The app aims to bridge the gap between traditional education systems and the needs of the modern world, empowering individuals with the knowledge and skills they need to succeed in the 21st century.</p>
-            </div>
-
-        <div class="benefits-section">
-            <h2>Benefits for Learners:</h2>
+        </div>
+        <div class="static-page-body">
+            <h2>${_("WeBuddhist Academy: Democratizing Education for Buddhists and Tibetans")}</h2>
+            <p>${_("WeBuddhist Academy is an e-learning mobile app designed to empower the next generation of Buddhists and Tibetans by providing accessible and affordable education. The app offers a wide range of courses across various disciplines, including Buddhist philosophy, Tibetan language, and professional development skills. WeBuddhist Academy is developed and maintained by Dharmaduta. It was built using open-edx, an open source e-learning solution.")}</p>
+            <h2>${_("Mission:")}</h2>
+            <p>${_("WeBuddhist Academy's mission is to democratize education and facilitate professional growth for Buddhists and Tibetans around the world. The app aims to bridge the gap between traditional education systems and the needs of the modern world, empowering individuals with the knowledge and skills they need to succeed in the 21st century.")}</p>
+            <h2>${_("Benefits for Learners:")}</h2>
             <ul>
-                <li class="feature-item">
-                    <b>Comprehensive Course Library:</b> Learners gain access to a diverse range of courses from experienced instructors and experts covering Buddhist philosophy, Tibetan language, meditation, Tibetan medicine, Yoga, and professional development skills.
+                <li>
+                    <b>${_("Comprehensive Course Library:")}</b> ${_("Learners gain access to a diverse range of courses from experienced instructors and experts covering Buddhist philosophy, Tibetan language, meditation, Tibetan medicine, Yoga, and professional development skills.")}
                 </li>
-                <li class="feature-item">
-                    <b>Interactive Learning:</b> Multimedia content, quizzes, and discussion forums enhance engagement, understanding, and interactivity. Learners can track their progress, set learning goals, and receive personalized course recommendations.
+                <li>
+                    <b>${_("Interactive Learning:")}</b> ${_("Multimedia content, quizzes, and discussion forums enhance engagement, understanding, and interactivity. Learners can track their progress, set learning goals, and receive personalized course recommendations.")}
                 </li>
-                <li class="feature-item">
-                    <b>Personalized Learning Paths:</b> Learners can create personalized learning paths tailored to their interests and goals. They can track their progress, set learning goals, and receive personalized course recommendations.
+                <li>
+                    <b>${_("Personalized Learning Paths:")}</b> ${_("Learners can create personalized learning paths tailored to their interests and goals. They can track their progress, set learning goals, and receive personalized course recommendations.")}
                 </li>
-                <li class="feature-item">
-                    <b>Community Engagement:</b> Discussion forums and social media integration foster a sense of community, connecting learners with shared interests.
+                <li>
+                    <b>${_("Community Engagement:")}</b> ${_("Discussion forums and social media integration foster a sense of community, connecting learners with shared interests.")}
                 </li>
             </ul>
-        </div>
-
-        <div class="benefits-section">
-            <h2>Benefits for Course Providers:</h2>
+            <h2>${_("Benefits for Course Providers:")}</h2>
             <ul>
-                <li class="feature-item">
-                    <b>Monetization Platform:</b> Course creators can publish their courses on the app and set their own pricing, generating revenue from their teaching efforts.
+                <li>
+                    <b>${_("Monetization Platform:")}</b> ${_("Course creators can publish their courses on the app and set their own pricing, generating revenue from their teaching efforts.")}
                 </li>
-                <li class="feature-item">
-                    <b>Community Engagement:</b> Instructors can connect with learners, build a community around their teaching, and enhance interaction through discussion forums and social media integration.
+                <li>
+                    <b>${_("Community Engagement:")}</b> ${_("Instructors can connect with learners, build a community around their teaching, and enhance interaction through discussion forums and social media integration.")}
                 </li>
-                <li class="feature-item">
-                    <b>Increased Reach and Visibility:</b> WeBuddhist Academy's platform provides a global audience, expanding the reach and visibility of course providers and attracting learners from diverse regions.
+                <li>
+                    <b>${_("Increased Reach and Visibility:")}</b> ${_("WeBuddhist Academy's platform provides a global audience, expanding the reach and visibility of course providers and attracting learners from diverse regions.")}
                 </li>
-                <li class="feature-item">
-                    <b>Reputation Building:</b> Instructors can establish their expertise and reputation in their field by publishing courses on WeBuddhist Academy, enhancing their professional standing.
+                <li>
+                    <b>${_("Reputation Building:")}</b> ${_("Instructors can establish their expertise and reputation in their field by publishing courses on WeBuddhist Academy, enhancing their professional standing.")}
                 </li>
             </ul>
+            <h2>${_("Collaboration and Partnerships")}</h2>
+            <p>${_("WeBuddhist Academy collaborates with various institutions specializing in Buddhist education, textual and cultural preservation, Tibetan language education, and professional development. These partnerships ensure that the courses offered on the platform are accurate, authentic, and relevant to the needs of learners worldwide. Our course creation partners include organizations such as BDRC and Sarah College.")}</p>
+            <h2>${_("Empowering the Next Generation")}</h2>
+            <p>${_("By leveraging the expertise of these institutions, WeBuddhist Academy provides a comprehensive and diverse range of courses that cater to the diverse interests and needs of learners. This collaboration ensures that WeBuddhist Academy remains a reliable source of education for Buddhists and Tibetans, empowering them with the knowledge and skills they need to thrive in the modern world.")}</p>
+            <p>${_("WeBuddhist Academy is a transformative educational platform that will change the lives of Buddhists and Tibetans worldwide. By providing accessible and affordable education, the app is empowering the next generation to succeed in the modern world and contribute to the preservation of their cultural heritage.")}</p>
         </div>
-        <div class="benefits-section">
-            <h2>Collaboration and Partnerships</h2>
-            <p>
-                WeBuddhist Academy collaborates with various institutions specializing in Buddhist education, textual and cultural preservation, Tibetan language education, and professional development. These partnerships ensure that the courses offered on the platform are accurate, authentic, and relevant to the needs of learners worldwide. Our course creation partners include organizations such as BDRC and Sarah College.
-            </p>
-        </div>
-
-        <div class="benefits-section">
-            <h2>Empowering the Next Generation</h2>
-            <p>
-                By leveraging the expertise of these institutions, WeBuddhist Academy provides a comprehensive and diverse range of courses that cater to the diverse interests and needs of learners. This collaboration ensures that WeBuddhist Academy remains a reliable source of education for Buddhists and Tibetans, empowering them with the knowledge and skills they need to thrive in the modern world. 
-            </p>
-            <p>
-                WeBuddhist Academy is a transformative educational platform that will change the lives of Buddhists and Tibetans worldwide. By providing accessible and affordable education, the app is empowering the next generation to succeed in the modern world and contribute to the preservation of their cultural heritage.
-            </p>
-        </div>
-        </div>
-     </section>
+    </section>
 </main>

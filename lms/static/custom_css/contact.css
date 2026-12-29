@@ -15,8 +15,6 @@
 #static-pages-content.contact-page .contact-item b {
   display: block;
   margin-bottom: var(--wba-spacing-1);
-  font-size: var(--wba-font-size-h4);
-  line-height: var(--wba-line-height-h4);
 }
 
 #static-pages-content.contact-page .contact-icon {

@@ -65,31 +65,48 @@
   margin-inline: auto;
 }
 
+/* Lining figures: the heading font's default "1" looks like a small capital I. */
 #static-pages-content .static-page-body h2 {
-  margin: var(--wba-spacing-10) 0 var(--wba-spacing-4);
+  margin: var(--wba-spacing-12) 0 var(--wba-spacing-4);
   color: var(--wba-primary);
   font-family: var(--wba-font-family-brand-display);
   font-size: var(--wba-font-size-h2-sm);
   font-weight: var(--wba-font-weight-semibold);
+  font-variant-numeric: lining-nums;
   line-height: var(--wba-line-height-h3);
   letter-spacing: normal;
   text-transform: none;
+  text-wrap: balance;
 }
 
 #static-pages-content .static-page-body > h2:first-child {
   margin-top: 0;
 }
 
+/* One size for all text: paragraphs, bullets and their labels */
 #static-pages-content .static-page-body p,
 #static-pages-content .static-page-body ul li {
   color: var(--wba-text-color);
   font-family: inherit;
-  font-size: var(--wba-font-size-body-sm);
+  font-size: var(--wba-font-size-body);
+  font-weight: var(--wba-font-weight-body);
   line-height: var(--wba-line-height-body);
+  text-wrap: pretty;
 }
 
 #static-pages-content .static-page-body p {
   margin: 0 0 var(--wba-spacing-4);
+}
+
+#static-pages-content .static-page-body ul {
+  margin: 0;
+  padding: 0 0 0 var(--wba-spacing-6);
+  list-style: disc;
+}
+
+#static-pages-content .static-page-body ul li {
+  margin: 0;
+  padding: 0 0 var(--wba-spacing-3);
 }
 
 #static-pages-content .static-page-body b {

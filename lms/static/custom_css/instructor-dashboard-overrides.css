@@ -295,7 +295,7 @@ hr {
 .view-instructordash input[type="button"]:lang(bo),
 .view-instructordash input[type="submit"]:lang(bo),
 .view-instructordash a.btn:lang(bo) {
-    font-family: "Noto Serif Tibetan", "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+    font-family: var(--wba-font-family-brand-ui) !important;
 }
 
 /* Instructor dashboard form inputs & placeholders use Noto Serif Tibetan */

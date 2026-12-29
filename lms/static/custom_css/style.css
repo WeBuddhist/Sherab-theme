@@ -25,9 +25,9 @@ body {
 
 /* Noto Serif Tibetan and Jomolhari are declared in wba-fonts.css. */
 
-/* Tibetan fonts - static/platform text uses Noto Serif Tibetan */
+/* Interface text on Tibetan pages: Tibetan in Noto Serif Tibetan, English in DM Sans */
 :lang(bo) {
-    font-family: "Noto Serif Tibetan", "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family: var(--wba-font-family-brand-ui);
 }
 
 /* Ensure search/discovery elements use Noto Serif Tibetan */
@@ -48,7 +48,7 @@ select.language-selector:lang(bo),
 .settings-language-form:lang(bo) select,
 .important-dates-item-title:lang(bo),
 p.important-dates-item-title:lang(bo) {
-    font-family: "Noto Serif Tibetan", "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+    font-family: var(--wba-font-family-brand-ui) !important;
 }
 
 /* User-uploaded Tibetan content uses Jomolhari (applies regardless of page language) */

@@ -70,16 +70,16 @@ body.view-in-course {
   font-family: var(--wba-font-family-course-content) !important;
 }
 
-/* With a Tibetan interface, style.css's :lang(bo) rule sets the normal-size
-   Noto Serif Tibetan on every element. Inline text takes its paragraph's font
-   again, and form fields and buttons get the larger one. :where() keeps these
-   weak, so the component rules below still win. */
+/* With a Tibetan interface, style.css's :lang(bo) rule sets the interface
+   font on every element. Inline text takes its paragraph's font again, and form
+   fields and buttons keep the interface font. :where() keeps these weak, so the
+   component rules below still win. */
 .view-in-course .xblock :where(a, strong, b, em, u, s, small, mark, sub, sup, cite, q, del, ins, font, figcaption, caption):where(:lang(bo)):where(:not([class*="icon"], [class*="fa-"], .fa)) {
   font-family: inherit;
 }
 
 .view-in-course .xblock :where(button, input, textarea, select):where(:lang(bo)):where(:not([class*="icon"], [class*="fa-"], .fa)) {
-  font-family: "Noto Serif Tibetan Component", "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: var(--wba-font-family-brand-ui);
 }
 
 .view-in-course .xblock a {

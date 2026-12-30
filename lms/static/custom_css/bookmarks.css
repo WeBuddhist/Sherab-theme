@@ -266,16 +266,21 @@
   }
 }
 
-/* --- Page buttons ------------------------------------------------------ */
+/* --- Page buttons ------------------------------------------------------
+   Same as the catalog and wishlist pages (brand-openedx _extension.scss,
+   nav.wishlist-pagination): numbers on wide screens, "1 of 8" on phones.
+   bookmarks.js adds both; without it the platform's page box shows instead. */
 
 .wba-bookmarks-page .course-bookmarks .pagination.pagination-full {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: var(--wba-spacing-4);
+  gap: var(--wba-spacing-2);
   width: 100%;
-  margin: var(--wba-spacing-7) 0 0;
-  font-size: 14.5px;
+  margin: 36px 0 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--wba-color-sand);
+  border-radius: 0;
 }
 
 .wba-bookmarks-page .pagination.pagination-full::after {
@@ -287,55 +292,128 @@
   display: none;
 }
 
-.wba-bookmarks-page .pagination .nav-link:is(.previous-page-link, .next-page-link) {
-  display: inline-flex;
+.wba-bookmarks-page .pagination .nav-link:is(.previous-page-link, .next-page-link),
+.wba-bookmarks-page .bookmark-page {
+  display: flex;
   align-items: center;
-  gap: var(--wba-spacing-2);
-  min-height: 44px;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
   margin: 0;
-  padding: 0 18px;
-  border: 1.5px solid var(--wba-border-color);
-  border-radius: 10px;
-  background: var(--wba-color-white);
+  padding: 0 var(--wba-spacing-3);
+  border: 0;
+  border-radius: var(--wba-border-radius-md);
+  background: transparent;
   box-shadow: none;
-  color: var(--wba-text-color-primary);
+  color: var(--wba-color-deep-brown);
   font-family: var(--wba-font-family-brand-ui);
-  font-size: 14.5px;
+  font-size: var(--wba-font-size-body);
   font-weight: var(--wba-font-weight-semibold);
+  line-height: 1.5;
   text-shadow: none;
   cursor: pointer;
-  transition: background var(--wba-interaction-transition),
-    border-color var(--wba-interaction-transition);
+  transition: background 150ms, color 150ms;
 }
 
-.wba-bookmarks-page .pagination .nav-link:is(.previous-page-link, .next-page-link):hover {
-  border-color: var(--wba-color-bark);
-  background: var(--wba-color-sand);
-  color: var(--wba-text-color);
+.wba-bookmarks-page .pagination .nav-link:is(.previous-page-link, .next-page-link) {
+  width: 44px;
+  padding: 0;
+  border-radius: 50%;
+  color: var(--wba-color-clay);
+}
+
+.wba-bookmarks-page .pagination .nav-link:is(.previous-page-link, .next-page-link):hover,
+.wba-bookmarks-page .bookmark-page:hover {
+  background: rgba(var(--wba-color-deep-saffron-rgb), 0.08);
+  color: var(--wba-color-deep-saffron);
 }
 
 .wba-bookmarks-page .pagination .nav-link.is-disabled {
-  opacity: 0.45;
+  opacity: 0.35;
+  cursor: default;
 }
 
-/* The platform hides these words and shows only an arrow. */
-.wba-bookmarks-page .pagination .nav-label {
-  position: static;
-  width: auto;
-  height: auto;
-  overflow: visible;
-  clip: auto;
-  clip-path: none;
+.wba-bookmarks-page .bookmark-page[aria-current],
+.wba-bookmarks-page .bookmark-page[aria-current]:hover {
+  background: var(--wba-color-saffron);
+  color: var(--wba-color-espresso);
 }
 
-.wba-bookmarks-page .pagination :is(.current-page, .total-pages, .page-divider, .page-number-input) {
-  color: var(--wba-text-color);
+.wba-bookmarks-page .bookmark-pages {
+  display: flex;
+  align-items: center;
+  gap: var(--wba-spacing-2);
+}
+
+.wba-bookmarks-page .bookmark-pages-gap {
+  min-width: 44px;
+  color: var(--wba-color-clay);
+  font-weight: var(--wba-font-weight-semibold);
+  text-align: center;
+  opacity: 0.5;
+}
+
+/* "1 of 8": the real menu lies, unseen, over the words. */
+.wba-bookmarks-page .bookmark-pages-menu {
+  position: relative;
+  display: none;
+  align-items: center;
+  gap: var(--wba-spacing-2);
+  height: 44px;
+  padding: 0 var(--wba-spacing-4);
+  border-radius: var(--wba-border-radius-md);
+  color: var(--wba-color-deep-brown);
   font-family: var(--wba-font-family-brand-ui);
+  font-size: var(--wba-font-size-body);
+  font-weight: var(--wba-font-weight-semibold);
 }
 
+.wba-bookmarks-page .bookmark-pages-menu::after {
+  content: "";
+  border: solid transparent;
+  border-width: 5px 5px 0;
+  border-top-color: currentColor;
+}
+
+.wba-bookmarks-page .bookmark-pages-menu select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  font-size: 16px; /* smaller text makes iPhones zoom in */
+  opacity: 0;
+  cursor: pointer;
+}
+
+.wba-bookmarks-page .bookmark-pages-menu:hover {
+  background: rgba(var(--wba-color-deep-saffron-rgb), 0.08);
+  color: var(--wba-color-deep-saffron);
+}
+
+.wba-bookmarks-page .bookmark-pages-menu:focus-within {
+  outline: 2px solid var(--wba-link-color);
+  outline-offset: 2px;
+}
+
+@media (max-width: 767.98px) {
+  .wba-bookmarks-page .bookmark-pages {
+    display: none;
+  }
+
+  .wba-bookmarks-page .bookmark-pages-menu {
+    display: flex;
+  }
+}
+
+/* The platform's page box: hidden once bookmarks.js has added the numbers. */
 .wba-bookmarks-page .pagination .page {
   flex: none;
   white-space: nowrap;
+}
+
+.wba-bookmarks-page .pagination .page:has(~ .bookmark-pages) {
+  display: none;
 }
 
 /* --- No bookmarks ------------------------------------------------------ */
@@ -420,23 +498,6 @@
     padding: var(--wba-spacing-1) var(--wba-spacing-4);
   }
 
-  .wba-bookmarks-page .course-bookmarks .pagination.pagination-full {
-    gap: var(--wba-spacing-2);
-  }
-
-  .wba-bookmarks-page .pagination :is(.current-page, .total-pages, .page-number-input) {
-    width: 32px;
-    margin: 0 var(--wba-spacing-1);
-  }
-
-  .wba-bookmarks-page .pagination .current-page {
-    left: 0;
-  }
-
-  .wba-bookmarks-page .pagination .nav-link:is(.previous-page-link, .next-page-link) {
-    padding: 0 14px;
-  }
-
   .wba-bookmarks-page .bookmarks-empty {
     padding: var(--wba-spacing-12) var(--wba-spacing-5);
   }
@@ -449,7 +510,8 @@
 @media (prefers-reduced-motion: reduce) {
   .wba-bookmarks-page .course-tabs .nav-link::after,
   .wba-bookmarks-page .bookmarks-results-list-item,
-  .wba-bookmarks-page .pagination .nav-link {
+  .wba-bookmarks-page .pagination .nav-link,
+  .wba-bookmarks-page .bookmark-page {
     transition: none !important;
   }
 }

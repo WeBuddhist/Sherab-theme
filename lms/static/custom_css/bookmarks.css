@@ -220,6 +220,7 @@
 .wba-bookmarks-page .bookmark-path,
 .wba-bookmarks-page .bookmark-lesson {
   display: block;
+  font-family: inherit; /* style.css's :lang(bo) rule sets the interface font on every element */
 }
 
 .wba-bookmarks-page .bookmark-path,

@@ -1,0 +1,60 @@
+## mako
+## Theme copy of edx-platform openedx/features/course_experience/templates/course_experience/course-updates-fragment.html.
+## Adds the page heading, course-tool-page.css and updates.css. The stylesheets are linked here because
+## this is only the page's content: the platform's shared courseware/tab-view.html draws the rest.
+
+<%page expression_filter="h"/>
+<%namespace name='static' file='../static_content.html'/>
+
+<%!
+from django.utils.translation import gettext as _
+
+from openedx.core.djangolib.markup import HTML
+from openedx.features.course_experience import course_home_page_title
+%>
+
+<%block name="content">
+<link rel="stylesheet" href="${static.url('custom_css/course-tool-page.css')}">
+<link rel="stylesheet" href="${static.url('custom_css/updates.css')}">
+<div class="course-updates page-content-container wba-course-tool-page wba-updates-page" id="course-container">
+    <header class="page-header has-secondary">
+        ## Breadcrumb navigation
+        <div class="page-header-main">
+            <nav aria-label="${_('Breadcrumb')}" class="sr-is-focusable" tabindex="-1">
+                <div class="has-breadcrumbs">
+                    <div class="breadcrumbs">
+                        <span class="nav-item">
+                            <a href="${course_url}">${course_home_page_title(course)}</a>
+                        </span>
+                        <span class="icon fa fa-angle-right" aria-hidden="true"></span>
+                        <span class="nav-item" aria-current="page">${_('Updates')}</span>
+                    </div>
+                </div>
+            </nav>
+            <h1 class="course-tool-title">${_('Updates')}</h1>
+        </div>
+    </header>
+    <div class="page-content">
+        % if plain_html_updates:
+            <div class="updates-card article-content">
+                ${HTML(plain_html_updates)}
+            </div>
+        % elif updates:
+            <div class="all-updates updates-card">
+                % for update in updates:
+                    <article class="updates-article">
+                        % if not update.get("is_error"):
+                            <h2 class="date">${update.get("date")}</h2>
+                        % endif
+                        <div class="article-content">
+                            ${HTML(update.get("content"))}
+                        </div>
+                    </article>
+                % endfor
+            </div>
+        % else:
+            <p class="updates-empty">${_("This course does not have any updates.")}</p>
+        % endif
+    </div>
+</div>
+</%block>

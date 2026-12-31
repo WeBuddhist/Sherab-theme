@@ -1,0 +1,187 @@
+/* Course updates page (templates/course_experience/course-updates-fragment.html).
+   The page frame (tabs, breadcrumb, heading) is in course-tool-page.css, loaded first.
+   Colours, fonts and spacing are the --wba-* tokens (README, "Design system").
+   Selectors start with .wba-updates-page to win over the platform's CSS. */
+
+/* Tibetan in the author's text is 12.5% larger than the English around it, as
+   in course units (courseware.css, which only loads inside units). */
+@font-face {
+  font-family: "Jomolhari Updates";
+  src: url("../fonts/sherab_tibetan_fonts/Jomolhari/Jomolhari-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-display: swap;
+  unicode-range: U+0F00-0FFF;
+  size-adjust: 112.5%;
+}
+
+.wba-updates-page .page-content {
+  margin-top: var(--wba-spacing-6);
+}
+
+/* --- List -------------------------------------------------------------- */
+
+.wba-updates-page .updates-card {
+  padding: var(--wba-spacing-7) var(--wba-spacing-8);
+  border: 1px solid var(--wba-border-color);
+  border-radius: var(--wba-border-radius-xl);
+  background: var(--wba-color-white);
+  box-shadow: 0 2px 8px rgba(var(--wba-color-espresso-rgb), 0.06);
+}
+
+.wba-updates-page .all-updates .updates-article {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.wba-updates-page .all-updates .updates-article + .updates-article {
+  margin-top: var(--wba-spacing-7);
+  padding-top: var(--wba-spacing-7);
+  border-top: 1px solid var(--wba-color-sand);
+}
+
+.wba-updates-page .all-updates .updates-article .date {
+  margin: 0 0 var(--wba-spacing-2);
+  padding: 0;
+  color: var(--wba-text-color-muted);
+  font-family: var(--wba-font-family-brand-ui);
+  font-size: 13.5px;
+  font-weight: var(--wba-font-weight-semibold);
+  letter-spacing: normal;
+  line-height: var(--wba-line-height-caption);
+}
+
+/* --- The author's text: any HTML from Studio's editor ------------------ */
+
+/* A table too wide for the card scrolls inside this box, so it stays a real table
+   for screen readers. The box also keeps floated images inside. */
+.wba-updates-page .article-content {
+  --wba-font-family-course-content: "Jomolhari Updates", "DM Sans", "Noto Serif Tibetan", "Segoe UI", Roboto, sans-serif;
+  max-width: 80ch;
+  color: var(--wba-text-color);
+  font-family: var(--wba-font-family-course-content);
+  font-size: var(--wba-font-size-body-sm);
+  line-height: var(--wba-line-height-body);
+  overflow-wrap: anywhere;
+  overflow-x: auto;
+}
+
+/* Room for the keyboard outline, which a scrolling box cuts off. */
+.wba-updates-page .updates-article .article-content {
+  margin: -4px;
+  padding: 4px;
+}
+
+.wba-updates-page .updates-card.article-content {
+  max-width: none;
+}
+
+/* style.css's :lang(bo) rule sets the interface font on every element. */
+.wba-updates-page .article-content :not(pre, code, kbd, samp, .fa, .bi, [class*="fa-"], [class*="icon"]) {
+  font-family: inherit;
+}
+
+.wba-updates-page .article-content :is(p, li, td, th) {
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.wba-updates-page .article-content :is(p, ul, ol, table, blockquote, pre) {
+  margin-top: 0;
+  margin-bottom: var(--wba-spacing-3);
+}
+
+.wba-updates-page .article-content :is(h1, h2, h3, h4, h5, h6) {
+  margin: var(--wba-spacing-5) 0 var(--wba-spacing-2);
+  color: var(--wba-text-color);
+  font-size: var(--wba-font-size-h4);
+  font-weight: var(--wba-font-weight-semibold);
+  letter-spacing: normal;
+  line-height: 1.5;
+  text-transform: none;
+}
+
+.wba-updates-page .article-content :is(h1, h2) {
+  font-size: var(--wba-font-size-h4-lg);
+}
+
+.wba-updates-page .article-content > :first-child {
+  margin-top: 0;
+}
+
+.wba-updates-page .article-content > :last-child {
+  margin-bottom: 0;
+}
+
+.wba-updates-page .article-content a:not(.btn) {
+  color: var(--wba-link-color);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.wba-updates-page .article-content a:not(.btn):hover {
+  color: var(--wba-secondary-active);
+}
+
+.wba-updates-page .article-content :is(img, video, audio, iframe, object, embed) {
+  max-width: 100%;
+}
+
+/* .course-updates: wins over the platform's image margin. */
+.wba-updates-page.course-updates .article-content :is(img, video) {
+  margin: var(--wba-spacing-2) 0;
+  border-radius: var(--wba-border-radius-md);
+}
+
+/* Keeps the shape when a picture is narrowed to fit. One with only a height keeps that height. */
+.wba-updates-page .article-content :is(img, video)[width] {
+  height: auto;
+}
+
+.wba-updates-page .article-content img {
+  object-fit: contain;
+}
+
+.wba-updates-page .article-content pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.wba-updates-page .article-content table {
+  border-collapse: collapse;
+  overflow-wrap: normal;
+}
+
+.wba-updates-page .article-content :is(td, th) {
+  padding: var(--wba-spacing-2) var(--wba-spacing-3);
+  border: 1px solid var(--wba-color-sand);
+}
+
+/* --- No updates: same box as the Bookmarks page ------------------------ */
+
+.wba-updates-page .updates-empty {
+  margin: 0;
+  padding: 72px var(--wba-spacing-8);
+  border: 1px solid var(--wba-border-color);
+  border-radius: 14px;
+  background: var(--wba-color-parchment);
+  color: var(--wba-text-color);
+  font-family: var(--wba-font-family-brand-display);
+  font-size: var(--wba-font-size-h2-sm);
+  font-weight: var(--wba-font-weight-semibold);
+  line-height: var(--wba-line-height-h3);
+  text-align: center;
+  text-wrap: balance;
+}
+
+@media (max-width: 600px) {
+  .wba-updates-page .updates-card {
+    padding: var(--wba-spacing-5) var(--wba-spacing-4);
+  }
+
+  .wba-updates-page .updates-empty {
+    padding: var(--wba-spacing-12) var(--wba-spacing-5);
+    font-size: 26px;
+  }
+}

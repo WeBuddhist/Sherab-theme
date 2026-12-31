@@ -1,6 +1,6 @@
 ## mako
 ## Theme copy of edx-platform openedx/features/course_bookmarks/templates/course_bookmarks/course-bookmarks.html.
-## Adds the page heading, bookmarks.css and bookmarks.js. The list itself is drawn by the platform's own script.
+## Adds the page heading, course-tool-page.css, bookmarks.css and bookmarks.js. The list itself is drawn by the platform's own script.
 
 <%! main_css = "css/bootstrap/lms-main.css" %>
 
@@ -31,6 +31,7 @@ from openedx.features.course_experience import course_home_page_title
 
 <%block name="head_extra">
 ${HTML(bookmarks_fragment.head_html())}
+<link rel="stylesheet" href="${static.url('custom_css/course-tool-page.css')}">
 <link rel="stylesheet" href="${static.url('custom_css/bookmarks.css')}">
 </%block>
 
@@ -40,7 +41,7 @@ ${HTML(bookmarks_fragment.foot_html())}
 </%block>
 
 <%block name="content">
-<div class="course-view page-content-container" id="course-container">
+<div class="course-view page-content-container wba-course-tool-page" id="course-container">
     <header class="page-header has-secondary">
         ## Breadcrumb navigation
         <div class="page-header-main">
@@ -55,7 +56,7 @@ ${HTML(bookmarks_fragment.foot_html())}
                     </div>
                 </div>
             </nav>
-            <h1 class="bookmarks-title">${_('Bookmarks')}</h1>
+            <h1 class="course-tool-title">${_('Bookmarks')}</h1>
         </div>
     </header>
     <div class="page-content">

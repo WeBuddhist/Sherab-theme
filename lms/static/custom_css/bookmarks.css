@@ -1,131 +1,12 @@
 /* Course bookmarks page (templates/course_bookmarks/course-bookmarks.html).
-   Follows the course pages of the Learning MFE (brand-openedx
-   paragon/_learning.scss): page title, course tabs, card, rows and buttons.
+   The page frame (tabs, breadcrumb, heading) is in course-tool-page.css, loaded first.
+   Follows the course pages of the Learning MFE (brand-openedx paragon/_learning.scss).
    Colours, fonts and spacing are the --wba-* tokens (README, "Design system").
    Selectors start with .wba-bookmarks-page to win over the platform's CSS. */
 
-/* Heading font: wba-fonts.css doesn't declare it (certificate.css has its own). */
-@font-face {
-  font-family: "Cormorant Garamond";
-  src: url("../fonts/Cormorant_Garamond/CormorantGaramond-Variable.woff2") format("woff2-variations");
-  font-weight: 300 700;
-  font-style: normal;
-  font-display: swap;
-}
-
 .wba-bookmarks-page {
-  --bookmarks-gutter: max(var(--wba-spacing-6), calc((100% - 1120px) / 2));
   --bookmarks-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 3.5h12v17l-6-4.3-6 4.3z' stroke='black' stroke-width='1.7' stroke-linejoin='round'/%3E%3C/svg%3E");
   --bookmarks-icon-outline: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M6 3.5h12v17l-6-4.3-6 4.3z' stroke='black' stroke-width='1.7' stroke-linejoin='round'/%3E%3C/svg%3E");
-}
-
-/* footer.css makes the wrapper a flex item, which shrinks to its content. */
-.wba-bookmarks-page .window-wrap > .content-wrapper {
-  box-sizing: border-box;
-  width: 100%;
-  max-width: none;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: var(--wba-color-white);
-  color: var(--wba-text-color);
-  font-family: var(--wba-font-family-brand-ui);
-}
-
-/* --- Course tabs ------------------------------------------------------- */
-
-.wba-bookmarks-page .content-wrapper .course-tabs {
-  margin: 0;
-  padding: 0 var(--bookmarks-gutter);
-  overflow-x: auto;
-  border: 0;
-  border-bottom: 1px solid var(--wba-border-color);
-  background: var(--wba-color-white);
-}
-
-.wba-bookmarks-page .content-wrapper .course-tabs .navbar-nav {
-  gap: var(--wba-spacing-1);
-}
-
-.wba-bookmarks-page .content-wrapper .course-tabs .nav-item .nav-link {
-  position: relative;
-  padding: var(--wba-spacing-4) 14px 15px;
-  border: 0;
-  color: var(--wba-text-color-primary);
-  font-family: var(--wba-font-family-brand-ui);
-  font-size: 14.5px;
-  font-weight: var(--wba-font-weight-medium);
-  text-decoration: none;
-}
-
-.wba-bookmarks-page .content-wrapper .course-tabs .nav-item .nav-link::after {
-  content: "";
-  position: absolute;
-  inset: auto 14px 0;
-  height: 2.5px;
-  border-radius: 2px;
-  background: var(--wba-accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.18s ease-out;
-}
-
-.wba-bookmarks-page .content-wrapper .course-tabs .nav-item.active .nav-link {
-  color: var(--wba-text-color);
-  font-weight: var(--wba-font-weight-semibold);
-}
-
-.wba-bookmarks-page .content-wrapper .course-tabs .nav-item .nav-link:is(:hover, :focus-visible)::after,
-.wba-bookmarks-page .content-wrapper .course-tabs .nav-item.active .nav-link::after {
-  transform: scaleX(1);
-}
-
-/* --- Page heading ------------------------------------------------------ */
-
-.wba-bookmarks-page .page-content-container {
-  max-width: none;
-  padding: var(--wba-spacing-6) var(--bookmarks-gutter) var(--wba-spacing-20);
-  border: 0;
-}
-
-.wba-bookmarks-page .page-header,
-.wba-bookmarks-page .page-content {
-  display: block;
-  padding: 0;
-  border: 0;
-}
-
-.wba-bookmarks-page .breadcrumbs {
-  display: flex;
-  align-items: center;
-  gap: var(--wba-spacing-2);
-  color: var(--wba-text-color-muted);
-  font-size: var(--wba-font-size-caption);
-}
-
-.wba-bookmarks-page .breadcrumbs .nav-item,
-.wba-bookmarks-page .breadcrumbs .fa-angle-right {
-  margin: 0;
-}
-
-.wba-bookmarks-page .breadcrumbs a {
-  color: var(--wba-link-color);
-  text-decoration: none;
-}
-
-.wba-bookmarks-page .breadcrumbs a:hover {
-  color: var(--wba-secondary-active);
-  text-decoration: underline;
-}
-
-.wba-bookmarks-page .bookmarks-title {
-  margin: var(--wba-spacing-4) 0 var(--wba-spacing-2);
-  color: var(--wba-text-color);
-  font-family: var(--wba-font-family-brand-display);
-  font-size: clamp(34px, 4.4vw, 46px);
-  font-weight: var(--wba-font-weight-medium);
-  letter-spacing: -0.5px;
-  line-height: 1.2;
 }
 
 /* The platform keeps search results to a narrow centred column. */
@@ -466,13 +347,6 @@
 
 /* --- Keyboard focus ---------------------------------------------------- */
 
-.wba-bookmarks-page .page-content-container :is(a, button, input):focus-visible,
-.wba-bookmarks-page .course-tabs .nav-link:focus-visible {
-  outline: 2px solid var(--wba-link-color);
-  outline-offset: 2px;
-}
-
-.wba-bookmarks-page .course-tabs .nav-link:focus-visible,
 .wba-bookmarks-page .bookmarks-results-list-item:focus-visible {
   outline-offset: -2px;
 }
@@ -485,15 +359,6 @@
 /* --- Small screens and reduced motion ---------------------------------- */
 
 @media (max-width: 600px) {
-  .wba-bookmarks-page {
-    --bookmarks-gutter: var(--wba-spacing-4);
-  }
-
-  .wba-bookmarks-page .page-content-container {
-    padding-top: var(--wba-spacing-4);
-    padding-bottom: var(--wba-spacing-12);
-  }
-
   .wba-bookmarks-page .bookmarks-results-list {
     padding: var(--wba-spacing-1) var(--wba-spacing-4);
   }
@@ -508,7 +373,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wba-bookmarks-page .course-tabs .nav-link::after,
   .wba-bookmarks-page .bookmarks-results-list-item,
   .wba-bookmarks-page .pagination .nav-link,
   .wba-bookmarks-page .bookmark-page {

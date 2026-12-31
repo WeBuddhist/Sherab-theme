@@ -1,0 +1,361 @@
+/* Frame shared by the pages opened from Course Tools: Bookmarks and Updates.
+   Page width, staff toolbar, messages, course tabs, breadcrumb, page heading and keyboard focus.
+   Follows the course pages of the Learning MFE (brand-openedx paragon/_learning.scss).
+   A page opts in with the class wba-course-tool-page on its container: the
+   Updates page is drawn inside a platform template whose <body> we don't set. */
+
+/* Heading font: wba-fonts.css doesn't declare it (certificate.css has its own). */
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../fonts/Cormorant_Garamond/CormorantGaramond-Variable.woff2") format("woff2-variations");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+body:has(.wba-course-tool-page) {
+  --course-tool-gutter: max(var(--wba-spacing-6), calc((100% - 1120px) / 2));
+}
+
+/* footer.css makes the wrapper a flex item, which shrinks to its content. */
+body:has(.wba-course-tool-page) .window-wrap > .content-wrapper {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--wba-color-white);
+  color: var(--wba-text-color);
+  font-family: var(--wba-font-family-brand-ui);
+}
+
+/* --- Staff toolbar -----------------------------------------------------
+   "View this course as" and "View in Studio" (platform preview_menu.html).
+   Only course staff see it. Same as the Learning MFE's staff bar
+   (_learning.scss, instructor-toolbar). The !important rules beat the
+   template's inline styles. */
+
+body:has(.wba-course-tool-page) .wrapper-preview-menu {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: var(--wba-spacing-3) var(--course-tool-gutter);
+  border: 0;
+  background: var(--wba-color-espresso);
+  box-shadow: none;
+}
+
+body:has(.wba-course-tool-page) .wrapper-preview-menu .preview-menu {
+  flex-wrap: wrap;
+  gap: var(--wba-spacing-3);
+  box-sizing: border-box;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgba(var(--wba-color-parchment-rgb), 0.7);
+  font-family: var(--wba-font-family-brand-ui);
+  font-size: 13.5px;
+}
+
+body:has(.wba-course-tool-page) .wrapper-preview-menu :is(.preview-actions, .action-preview, .action-preview-form, .preview-specific-student-notice, .preview-specific-student-notice p) {
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+/* Lets a long group name or username shrink or wrap, not widen the page. */
+body:has(.wba-course-tool-page) .wrapper-preview-menu .preview-actions {
+  min-width: 0;
+}
+
+body:has(.wba-course-tool-page) .wrapper-preview-menu .action-preview {
+  max-width: 100%;
+}
+
+body:has(.wba-course-tool-page) .wrapper-preview-menu .preview-specific-student-notice {
+  overflow-wrap: anywhere;
+}
+
+body:has(.wba-course-tool-page) .wrapper-preview-menu .action-preview-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--wba-spacing-2) var(--wba-spacing-3);
+}
+
+body:has(.wba-course-tool-page) .wrapper-preview-menu .action-preview-label {
+  margin: 0;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+body:has(.wba-course-tool-page) .wrapper-preview-menu :is(.action-preview-select, .action-preview-username, .btn) {
+  box-sizing: border-box;
+  height: 38px;
+  margin: 0;
+  padding: 0 14px;
+  border: 1px solid rgba(var(--wba-color-parchment-rgb), 0.33) !important;
+  border-radius: var(--wba-border-radius-md);
+  background-color: transparent;
+  box-shadow: none;
+  color: var(--wba-color-parchment);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: var(--wba-font-weight-semibold);
+  line-height: 36px;
+  text-shadow: none;
+}
+
+body:has(.wba-course-tool-page) .wrapper-preview-menu .action-preview-select {
+  max-width: 100%;
+  padding-right: 34px;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23fdf6ec' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-position: right 14px center;
+  background-repeat: no-repeat;
+  background-size: 10px;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+/* The full path: the platform sets margins and a smaller height with the same one. */
+body:has(.wba-course-tool-page) .wrapper-preview-menu .preview-actions .action-preview :is(.action-preview-label, .action-preview-select) {
+  margin: 0;
+}
+
+body:has(.wba-course-tool-page) .wrapper-preview-menu .preview-actions .action-preview .action-preview-username-container .action-preview-username {
+  height: 38px;
+}
+
+body:has(.wba-course-tool-page) .wrapper-preview-menu .preview-actions .action-preview .action-preview-username-container .action-preview-label {
+  margin-inline-end: var(--wba-spacing-3);
+}
+
+/* The open list is drawn by the browser on its own white panel. */
+body:has(.wba-course-tool-page) .wrapper-preview-menu .action-preview-select option {
+  background: var(--wba-color-white);
+  color: var(--wba-color-espresso);
+}
+
+body:has(.wba-course-tool-page) .wrapper-preview-menu :is(.action-preview-select, .action-preview-username, .btn):is(:hover, :focus) {
+  border-color: var(--wba-accent) !important;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--wba-color-parchment);
+}
+
+body:has(.wba-course-tool-page) .wrapper-preview-menu :is(.action-preview-select, .action-preview-username, .btn):focus-visible {
+  outline: 2px solid var(--wba-accent);
+  outline-offset: 2px;
+}
+
+/* --- Messages ----------------------------------------------------------
+   Such as "You must be enrolled", above the course tabs. */
+
+/* A flex item too: without a width it shrinks to its text. */
+body:has(.wba-course-tool-page) .page-banner {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+body:has(.wba-course-tool-page) .page-banner .user-messages {
+  margin: 0;
+  padding: var(--wba-spacing-4) var(--course-tool-gutter);
+  background: var(--wba-color-white);
+}
+
+body:has(.wba-course-tool-page) .page-banner .user-messages li {
+  margin: 0;
+}
+
+body:has(.wba-course-tool-page) .page-banner .user-messages li + li {
+  margin-top: var(--wba-spacing-2);
+}
+
+body:has(.wba-course-tool-page) .page-banner .alert {
+  margin: 0;
+  padding: var(--wba-spacing-3) var(--wba-spacing-4);
+  border-radius: var(--wba-border-radius-md);
+  font-family: var(--wba-font-family-brand-ui);
+  font-size: var(--wba-font-size-body-sm);
+  line-height: 1.5;
+}
+
+body:has(.wba-course-tool-page) .page-banner .alert-warning {
+  border: 1px solid var(--wba-border-color);
+  background: var(--wba-color-parchment);
+  color: var(--wba-text-color);
+}
+
+body:has(.wba-course-tool-page) .page-banner .message-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+body:has(.wba-course-tool-page) .page-banner .enroll-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--wba-link-color);
+  font: inherit;
+  font-weight: var(--wba-font-weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+body:has(.wba-course-tool-page) .page-banner .enroll-btn:focus-visible {
+  outline: 2px solid var(--wba-link-color);
+  outline-offset: 2px;
+}
+
+/* --- Course tabs ------------------------------------------------------- */
+
+body:has(.wba-course-tool-page) .content-wrapper .course-tabs {
+  margin: 0;
+  padding: 0 var(--course-tool-gutter);
+  overflow-x: auto;
+  border: 0;
+  border-bottom: 1px solid var(--wba-border-color);
+  background: var(--wba-color-white);
+}
+
+body:has(.wba-course-tool-page) .content-wrapper .course-tabs .navbar-nav {
+  gap: var(--wba-spacing-1);
+}
+
+body:has(.wba-course-tool-page) .content-wrapper .course-tabs .nav-item .nav-link {
+  position: relative;
+  padding: var(--wba-spacing-4) 14px 15px;
+  border: 0;
+  color: var(--wba-text-color-primary);
+  font-family: var(--wba-font-family-brand-ui);
+  font-size: 14.5px;
+  font-weight: var(--wba-font-weight-medium);
+  text-decoration: none;
+}
+
+body:has(.wba-course-tool-page) .content-wrapper .course-tabs .nav-item .nav-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 14px 0;
+  height: 2.5px;
+  border-radius: 2px;
+  background: var(--wba-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.18s ease-out;
+}
+
+body:has(.wba-course-tool-page) .content-wrapper .course-tabs .nav-item.active .nav-link {
+  color: var(--wba-text-color);
+  font-weight: var(--wba-font-weight-semibold);
+}
+
+body:has(.wba-course-tool-page) .content-wrapper .course-tabs .nav-item .nav-link:is(:hover, :focus-visible)::after,
+body:has(.wba-course-tool-page) .content-wrapper .course-tabs .nav-item.active .nav-link::after {
+  transform: scaleX(1);
+}
+
+/* --- Page heading ------------------------------------------------------ */
+
+body:has(.wba-course-tool-page) .page-content-container {
+  max-width: none;
+  padding: var(--wba-spacing-6) var(--course-tool-gutter) var(--wba-spacing-20);
+  border: 0;
+}
+
+body:has(.wba-course-tool-page) .page-header,
+body:has(.wba-course-tool-page) .page-content {
+  display: block;
+  padding: 0;
+  border: 0;
+}
+
+body:has(.wba-course-tool-page) .breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: var(--wba-spacing-2);
+  color: var(--wba-text-color-muted);
+  font-size: var(--wba-font-size-caption);
+}
+
+body:has(.wba-course-tool-page) .breadcrumbs .nav-item,
+body:has(.wba-course-tool-page) .breadcrumbs .fa-angle-right {
+  margin: 0;
+}
+
+body:has(.wba-course-tool-page) .breadcrumbs a {
+  color: var(--wba-link-color);
+  text-decoration: none;
+}
+
+body:has(.wba-course-tool-page) .breadcrumbs a:hover {
+  color: var(--wba-secondary-active);
+  text-decoration: underline;
+}
+
+body:has(.wba-course-tool-page) .course-tool-title {
+  margin: var(--wba-spacing-4) 0 var(--wba-spacing-2);
+  color: var(--wba-text-color);
+  font-family: var(--wba-font-family-brand-display);
+  font-size: clamp(34px, 4.4vw, 46px);
+  font-weight: var(--wba-font-weight-medium);
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+
+/* --- Keyboard focus ---------------------------------------------------- */
+
+body:has(.wba-course-tool-page) .page-content-container :is(a, button, input):focus-visible,
+body:has(.wba-course-tool-page) .course-tabs .nav-link:focus-visible {
+  outline: 2px solid var(--wba-link-color);
+  outline-offset: 2px;
+}
+
+body:has(.wba-course-tool-page) .course-tabs .nav-link:focus-visible {
+  outline-offset: -2px;
+}
+
+/* --- Small screens and reduced motion ---------------------------------- */
+
+@media (max-width: 600px) {
+  body:has(.wba-course-tool-page) {
+    --course-tool-gutter: var(--wba-spacing-4);
+  }
+
+  body:has(.wba-course-tool-page) .page-content-container {
+    padding-top: var(--wba-spacing-4);
+    padding-bottom: var(--wba-spacing-12);
+  }
+
+  /* Staff toolbar: one control per row, all the same width. */
+  body:has(.wba-course-tool-page) .wrapper-preview-menu .preview-menu > * {
+    flex: 1 0 100% !important;
+  }
+
+  body:has(.wba-course-tool-page) .wrapper-preview-menu :is(.action-preview, .action-preview-username-container, .action-preview-select, .action-preview-username, .btn) {
+    width: 100%;
+  }
+
+  body:has(.wba-course-tool-page) .wrapper-preview-menu .preview-actions .action-preview .action-preview-username-container .action-preview-label {
+    margin-bottom: var(--wba-spacing-1);
+  }
+
+  body:has(.wba-course-tool-page) .wrapper-preview-menu .btn + .btn {
+    margin-top: var(--wba-spacing-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:has(.wba-course-tool-page) .course-tabs .nav-link::after {
+    transition: none !important;
+  }
+}
